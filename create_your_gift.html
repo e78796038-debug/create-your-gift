@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اصنع هديتك | Create Your Gift — مش مجرد هدية.. دي لمستك الخاصة</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts (Arabic Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseSoft: '#FDF2F5',
+            roseBlush: '#F8D7E0',
+            roseAccent: '#E88D9D',
+            roseDeep: '#C96376',
+            beigeLight: '#FDF2F8',
+            beigeWarm: '#EDE9FE',
+            goldPrimary: '#A855F7',
+            goldDark: '#7E22CE',
+            inkDark: '#2D2426',
+            inkMuted: '#6E5D61'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+            ruqaa: ['Aref Ruqaa', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -5px rgba(212, 175, 55, 0.12), 0 4px 15px -3px rgba(232, 141, 157, 0.12)',
+            'box3d': '0 25px 50px -12px rgba(45, 36, 38, 0.22), inset 0 2px 8px rgba(255,255,255,0.4)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FDF2F8;
+      color: #2D2426;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF2F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E88D9D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A855F7;
+    }
+
+    /* Subtle Floating & Shimmer Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .sparkle-dot {
+      animation: sparklePulse 2.2s infinite ease-in-out;
+    }
+
+    /* Live Box 3D Perspective Stage */
+    .gift-stage {
+      perspective: 1100px;
+    }
+    .gift-box-shell {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Heart clip path for romantic box */
+    .shape-heart-badge {
+      border-radius: 45% 45% 50% 50% / 38% 38% 62% 62%;
+    }
+
+    /* Glassmorphism Nav */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Hide scrollbar for category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-roseBlush selection:text-inkDark">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-roseBlush/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-roseAccent via-roseBlush to-goldPrimary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-gift text-xl drop-shadow"></i>
+          </div>
+          <div>
+            <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-inkDark leading-none">
+              اصنع هديتك
+            </span>
+            <span class="block text-[11px] font-semibold tracking-widest uppercase text-goldDark mt-0.5">
+              Create Your Gift
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all text-inkDark hover:bg-roseSoft">
+            الرئيسية
+          </button>
+          <button onclick="navigateTo('builder')" data-nav="builder" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all bg-roseSoft text-roseDeep border border-roseBlush hover:bg-roseBlush/50">
+            <i class="fa-solid fa-wand-magic-sparkles ml-1 text-goldDark"></i> صمّم هديتك
+          </button>
+          <button onclick="scrollToHomeSection('occasions-section')" class="px-4 py-2 rounded-xl text-sm font-semibold text-inkMuted hover:text-inkDark hover:bg-beigeLight transition-all">
+            المناسبات
+          </button>
+          <button onclick="scrollToHomeSection('bestsellers-section')" class="px-4 py-2 rounded-xl text-sm font-semibold text-inkMuted hover:text-inkDark hover:bg-beigeLight transition-all">
+            الأكثر طلباً
+          </button>
+          <button onclick="navigateTo('account')" data-nav="account" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all text-inkDark hover:bg-roseSoft">
+            <i class="fa-regular fa-user ml-1 text-roseDeep"></i> حسابي
+          </button>
+          <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all text-inkMuted hover:text-goldDark hover:bg-beigeWarm/50">
+            <i class="fa-solid fa-sliders ml-1"></i> لوحة الإدارة
+          </button>
+        </nav>
+
+        <!-- Right Actions (Cart + Mobile Menu) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="navigateTo('builder')" class="hidden sm:inline-flex lg:hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-l from-roseAccent to-roseDeep text-white text-xs font-bold shadow">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> صمّم هديتك
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="navigateTo('cart')" class="relative p-3 rounded-2xl bg-roseSoft hover:bg-roseBlush/60 text-inkDark border border-roseBlush transition-all focus:outline-none" aria-label="سلة المشتريات">
+            <i class="fa-solid fa-bag-shopping text-lg text-roseDeep"></i>
+            <span id="header-cart-count" class="absolute -top-1.5 -left-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-goldPrimary text-white text-xs font-extrabold flex items-center justify-center shadow">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-2xl bg-beigeLight hover:bg-beigeWarm text-inkDark border border-beigeWarm focus:outline-none" aria-label="القائمة">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-roseBlush px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-bold text-inkDark hover:bg-roseSoft flex items-center gap-3">
+        <i class="fa-solid fa-house text-roseAccent w-5"></i> الرئيسية
+      </button>
+      <button onclick="navigateTo('builder'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-bold bg-roseSoft text-roseDeep flex items-center gap-3">
+        <i class="fa-solid fa-wand-magic-sparkles text-goldDark w-5"></i> صمّم هديتك الآن
+      </button>
+      <button onclick="scrollToHomeSection('occasions-section'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-semibold text-inkMuted hover:bg-beigeLight flex items-center gap-3">
+        <i class="fa-solid fa-calendar-heart text-roseAccent w-5"></i> المناسبات
+      </button>
+      <button onclick="scrollToHomeSection('bestsellers-section'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-semibold text-inkMuted hover:bg-beigeLight flex items-center gap-3">
+        <i class="fa-solid fa-star text-goldPrimary w-5"></i> الهدايا الأكثر طلباً
+      </button>
+      <button onclick="navigateTo('account'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-bold text-inkDark hover:bg-roseSoft flex items-center gap-3">
+        <i class="fa-regular fa-user text-roseDeep w-5"></i> حساب العميل وتصميماتي
+      </button>
+      <button onclick="navigateTo('admin'); toggleMobileMenu(false)" class="w-full text-right px-4 py-3 rounded-xl font-bold text-goldDark hover:bg-beigeWarm/60 flex items-center gap-3">
+        <i class="fa-solid fa-sliders w-5"></i> لوحة تحكم الإدارة
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app-main" class="flex-1">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-roseBlush/80 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-roseAccent to-goldPrimary flex items-center justify-center text-white shadow">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-inkDark">اصنع هديتك</h3>
+              <p class="text-xs text-goldDark font-semibold">Create Your Gift</p>
+            </div>
+          </div>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            وجهتك الأولى لتصميم صناديق الهدايا الفاخرة بكل حب واهتمام. نؤمن أن أجمل الهدايا هي التي تحمل بصمتك الشخصية وذوقك الفريد.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-inkDark mb-4">روابط سريعة</h4>
+          <ul class="space-y-2.5 text-sm text-inkMuted">
+            <li><button onclick="navigateTo('home')" class="hover:text-roseDeep transition-colors">الصفحة الرئيسية</button></li>
+            <li><button onclick="navigateTo('builder')" class="hover:text-roseDeep transition-colors">مصمم صندوق الهدايا</button></li>
+            <li><button onclick="navigateTo('account')" class="hover:text-roseDeep transition-colors">تتبع طلبك وتصميماتك</button></li>
+            <li><button onclick="navigateTo('admin')" class="hover:text-goldDark transition-colors">لوحة تحكم المتجر</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-inkDark mb-4">مناسبات نحتفل بها معك</h4>
+          <ul class="space-y-2.5 text-sm text-inkMuted">
+            <li><button onclick="startWithOccasion('birthday')" class="hover:text-roseDeep transition-colors">هدايا أعياد الميلاد</button></li>
+            <li><button onclick="startWithOccasion('love')" class="hover:text-roseDeep transition-colors">هدايا عيد الحب والرومانسية</button></li>
+            <li><button onclick="startWithOccasion('graduation')" class="hover:text-roseDeep transition-colors">هدايا التخرج والنجاح</button></li>
+            <li><button onclick="startWithOccasion('mother')" class="hover:text-roseDeep transition-colors">هدايا ست الحبايب (الأم)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-inkDark mb-4">تواصل معنا</h4>
+          <p class="text-sm text-inkMuted mb-3">توصيل سريع وآمن لجميع المحافظات مع تغليف يحمي هديتك كأنها لوحة فنية.</p>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-roseSoft text-roseDeep flex items-center justify-center"><i class="fa-brands fa-instagram"></i></span>
+            <span class="w-9 h-9 rounded-full bg-roseSoft text-roseDeep flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></span>
+            <span class="w-9 h-9 rounded-full bg-roseSoft text-roseDeep flex items-center justify-center"><i class="fa-brands fa-tiktok"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-beigeWarm mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-inkMuted gap-3">
+        <p>© 2026 متجر «اصنع هديتك | Create Your Gift» — جميع الحقوق محفوظة.</p>
+        <p class="text-roseDeep font-semibold">صُنع بحب ليجعل لحظاتكم لا تُنسى ✨</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT: STATE, SEED DATA, LIVE 3D-LIKE PREVIEW & VIEWS
+       ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DEFAULT SEED DATA (Rich Arabic E-Commerce Catalog & Configurations)
+    // -----------------------------------------------------------------------
+    const DEFAULT_BOX_TYPES = [
+      {
+        id: 'box-sm',
+        name: 'صندوق صغير أنيق (Small)',
+        sizeCode: 'small',
+        capacity: 4,
+        price: 120,
+        desc: 'مثالي للفتات الرقيقة والهدايا الرمزية الراقية (يتسع حتى 4 وحدات).',
+        dimensions: '18 × 18 × 9 سم'
+      },
+      {
+        id: 'box-md',
+        name: 'صندوق متوسط فاخر (Medium)',
+        sizeCode: 'medium',
+        capacity: 7,
+        price: 190,
+        desc: 'الأكثر طلباً! توازن مثالي بين التنوع والأناقة (يتسع حتى 7 وحدات).',
+        dimensions: '25 × 25 × 11 سم'
+      },
+      {
+        id: 'box-lg',
+        name: 'صندوق ملكي كبير (Large)',
+        sizeCode: 'large',
+        capacity: 12,
+        price: 280,
+        desc: 'للمناسبات الكبرى والمفاجآت التي لا تُنسى (يتسع حتى 12 وحدة).',
+        dimensions: '34 × 28 × 13 سم'
+      }
+    ];
+
+    const BOX_SHAPES = [
+      { id: 'square', name: 'مربع كلاسيكي', icon: 'fa-square', extraPrice: 0, desc: 'زوايا حادة فخمة وإغلاق مغناطيسي' },
+      { id: 'rectangle', name: 'مستطيل ملكي', icon: 'fa-rectangle-wide fa-square-full', extraPrice: 20, desc: 'مساحة عرض طولية أنيقة للمنتجات' },
+      { id: 'round', name: 'دائري مخملي', icon: 'fa-circle', extraPrice: 35, desc: 'تصميم أسطواني ناعم بلمسة عصرية' },
+      { id: 'heart', name: 'قلب رومانسي', icon: 'fa-heart', extraPrice: 45, desc: 'مصمم خصيصاً للتعبير عن الحب والمشاعر' }
+    ];
+
+    const PRODUCT_CATEGORIES = [
+      { id: 'all', name: 'الكل', icon: 'fa-border-all' },
+      { id: 'chocolate', name: 'الشوكولاتة والحلويات', icon: 'fa-cookie-bite' },
+      { id: 'mugs', name: 'المجات والأكواب', icon: 'fa-mug-hot' },
+      { id: 'perfumes', name: 'العطور', icon: 'fa-spray-can-sparkles' },
+      { id: 'accessories', name: 'الإكسسوارات', icon: 'fa-gem' },
+      { id: 'care', name: 'العناية الشخصية', icon: 'fa-spa' },
+      { id: 'plush', name: 'الدباديب والألعاب', icon: 'fa-heart' },
+      { id: 'candles', name: 'الشموع', icon: 'fa-fire-flame-curved' },
+      { id: 'custom', name: 'منتجات مخصصة', icon: 'fa-wand-sparkles' }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'علبة شوكولاتة بلجيكية فاخرة (12 قطعة)',
+        category: 'chocolate',
+        price: 165,
+        sizeUnits: 2,
+        stock: 35,
+        emoji: '🍫',
+        image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80',
+        desc: 'تشكيلة شوكولاتة بالحليب والبندق المحمص بتغليف ذهبي.'
+      },
+      {
+        id: 'prod-2',
+        name: 'ماكرون فرنسي ملون (6 قطع)',
+        category: 'chocolate',
+        price: 130,
+        sizeUnits: 1,
+        stock: 22,
+        emoji: '🧁',
+        image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=500&q=80',
+        desc: 'نكهات الورد، الفستق، والفانيليا الفاخرة.'
+      },
+      {
+        id: 'prod-3',
+        name: 'مج سيراميك وردي بيد ذهبية',
+        category: 'mugs',
+        price: 145,
+        sizeUnits: 2,
+        stock: 40,
+        emoji: '☕',
+        image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=500&q=80',
+        desc: 'تصميم رخامي ناعم يحفظ حرارة المشروبات بأناقة.'
+      },
+      {
+        id: 'prod-4',
+        name: 'مج حراري حافظ للحرارة مع غطاء',
+        category: 'mugs',
+        price: 195,
+        sizeUnits: 2,
+        stock: 18,
+        emoji: '🥤',
+        image: 'https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=500&q=80',
+        desc: 'ستانلس ستيل مطلي باللون البيج الدافئ.'
+      },
+      {
+        id: 'prod-5',
+        name: 'عطر «لمسة ورد» أو دي بارفان (50 مل)',
+        category: 'perfumes',
+        price: 340,
+        sizeUnits: 2,
+        stock: 15,
+        emoji: '🌸',
+        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=500&q=80',
+        desc: 'مزيج ساحر من الياسمين، الفانيليا، والمسك الأبيض.'
+      },
+      {
+        id: 'prod-6',
+        name: 'عطر عود وعنبر ملكي (50 مل)',
+        category: 'perfumes',
+        price: 390,
+        sizeUnits: 2,
+        stock: 12,
+        emoji: '✨',
+        image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80',
+        desc: 'عطر شرقي دافئ بلمسة عصرية وثبات يدوم طويلاً.'
+      },
+      {
+        id: 'prod-7',
+        name: 'سلسلة مطلية بالذهب مع تعليقة قلب',
+        category: 'accessories',
+        price: 260,
+        sizeUnits: 1,
+        stock: 25,
+        emoji: '📿',
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80',
+        desc: 'مقاومة للصدأ وتأتي داخل علبة مخملية صغيرة.'
+      },
+      {
+        id: 'prod-8',
+        name: 'إسورة لؤلؤ طبيعي ناعمة',
+        category: 'accessories',
+        price: 210,
+        sizeUnits: 1,
+        stock: 20,
+        emoji: '💎',
+        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80',
+        desc: 'تصميم أنثوي رقيق يناسب جميع المناسبات.'
+      },
+      {
+        id: 'prod-9',
+        name: 'مجموعة العناية بالبشرة بزبدة الشيا والورد',
+        category: 'care',
+        price: 230,
+        sizeUnits: 2,
+        stock: 30,
+        emoji: '🧴',
+        image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80',
+        desc: 'كريم يدين + مرطب شفاه + أملاح استحمام عطرية.'
+      },
+      {
+        id: 'prod-10',
+        name: 'دبدوب مخملي ناعم يحمل قلباً',
+        category: 'plush',
+        price: 175,
+        sizeUnits: 3,
+        stock: 28,
+        emoji: '🧸',
+        image: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=500&q=80',
+        desc: 'فرو فائق النعومة باللون الكريمي الدافئ.'
+      },
+      {
+        id: 'prod-11',
+        name: 'شمعة معطرة برائحة الفانيليا وخشب الصندل',
+        category: 'candles',
+        price: 150,
+        sizeUnits: 1,
+        stock: 45,
+        emoji: '🕯️',
+        image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=500&q=80',
+        desc: 'شمع صويا طبيعي بفتيل قطني يدوم 35 ساعة.'
+      },
+      {
+        id: 'prod-12',
+        name: 'برواز خشبي محفور بالاسم وتاريخ المناسبة',
+        category: 'custom',
+        price: 185,
+        sizeUnits: 2,
+        stock: 50,
+        emoji: '🖼️',
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=500&q=80',
+        desc: 'يُجهز خصيصاً بالاسم الذي تختاره للذكرى الخالدة.'
+      }
+    ];
+
+    const COLOR_PALETTES = {
+      boxExterior: [
+        { name: 'وردي ناعم', hex: '#F8D7E0' },
+        { name: 'بيج ملكي', hex: '#EDE9FE' },
+        { name: 'أبيض لؤلؤي', hex: '#FFFFFF' },
+        { name: 'ذهبي شامبانيا', hex: '#E6CFA3' },
+        { name: 'وردي غامق', hex: '#D97B8E' },
+        { name: 'كحلي ليلي', hex: '#263248' },
+        { name: 'أخضر سيج', hex: '#B9CBB8' },
+        { name: 'أسود فاخر', hex: '#2A2526' }
+      ],
+      boxLining: [
+        { name: 'كريمي دافئ', hex: '#FDF2F8' },
+        { name: 'وردي حالم', hex: '#FDF2F5' },
+        { name: 'أبيض ناصع', hex: '#FFFFFF' },
+        { name: 'ذهبي فاتح', hex: '#F3E5AB' },
+        { name: 'بيج رملي', hex: '#E5D7C3' }
+      ],
+      wrappingPaper: [
+        { name: 'ورق حريري أبيض', hex: '#FFFFFF' },
+        { name: 'ورق وردي شفاف', hex: '#FADCE4' },
+        { name: 'ورق ذهبي لامع', hex: '#E5C675' },
+        { name: 'ورق كرافت بيج', hex: '#DFCBB2' }
+      ],
+      ribbon: [
+        { name: 'ذهبي ملكي', hex: '#A855F7' },
+        { name: 'وردي مخملي', hex: '#E88D9D' },
+        { name: 'عنابي كلاسيك', hex: '#8E293D' },
+        { name: 'أبيض ساتان', hex: '#F9F9F9' },
+        { name: 'شامبانيا', hex: '#D6B88D' },
+        { name: 'أخضر زمردي', hex: '#2E6F5E' }
+      ],
+      decorations: [
+        { name: 'ذهب وردي (Rose Gold)', hex: '#E0A39A' },
+        { name: 'ذهبي لامع', hex: '#A855F7' },
+        { name: 'لؤلؤي أبيض', hex: '#F4EFEA' },
+        { name: 'وردي باستيل', hex: '#F4B8C6' }
+      ]
+    };
+
+    const CARD_TEMPLATES = [
+      { id: 'floral', name: 'إطار زهور ناعمة', bg: 'linear-gradient(135deg, #FDF2F5 0%, #FFFFFF 100%)', border: '#E88D9D', icon: '🌸' },
+      { id: 'gold-royal', name: 'إطار ذهبي ملكي', bg: 'linear-gradient(135deg, #FDF2F8 0%, #EDE9FE 100%)', border: '#A855F7', icon: '👑' },
+      { id: 'minimal-white', name: 'أبيض كلاسيكي ناعم', bg: '#FFFFFF', border: '#D6C7B2', icon: '🤍' },
+      { id: 'romantic-blush', name: 'لمسة حب دافئة', bg: 'linear-gradient(135deg, #F8D7E0 0%, #FDF2F5 100%)', border: '#C96376', icon: '💌' }
+    ];
+
+    const CARD_FONTS = [
+      { id: 'font-ruqaa', name: 'خط الرقعة الفني (Aref Ruqaa)' },
+      { id: 'font-amiri', name: 'الخط الأميري الكلاسيكي (Amiri)' },
+      { id: 'font-cairo', name: 'خط القاهرة العصري (Cairo)' },
+      { id: 'font-tajawal', name: 'خط تجوال الناعم (Tajawal)' }
+    ];
+
+    const DEFAULT_EXTRAS_CONFIG = {
+      wrappingStyles: [
+        { id: 'satin-bow', name: 'شريط ساتان مع فيونكة يدوية', price: 0, desc: 'اللمسة الكلاسيكية الأنيقة مشمولة مجاناً' },
+        { id: 'tulle-wrap', name: 'تغليف تول شفاف مع شريط ذهبي', price: 35, desc: 'يضفي مظهر السحابة الحالمة حول الصندوق' },
+        { id: 'wax-seal', name: 'ختم شمعي ذهبي محفور + فيونكة مزدوجة', price: 50, desc: 'فخامة استثنائية بختم شمعي يدوي الصنع' }
+      ],
+      decorAddons: [
+        { id: 'dried-roses', name: 'باقة ورد مجفف طبيعي داخل الصندوق', price: 30, icon: '🌹' },
+        { id: 'led-lights', name: 'سلك إضاءة LED دافئ يضيء عند الفتح', price: 45, icon: '✨' },
+        { id: 'gold-confetti', name: 'قصاصات ورقية ذهبية وقلوب ناعمة', price: 20, icon: '🎊' },
+        { id: 'perfume-spray', name: 'تعطير داخلي للصندوق بمسك الورد', price: 25, icon: '💨' }
+      ],
+      customStickerPrice: 25,
+      customPhotoPrice: 35
+    };
+
+    const READY_INSPIRATIONS = [
+      {
+        id: 'insp-1',
+        title: 'بوكس دلع ونعومة',
+        occasion: 'birthday',
+        tag: 'الأكثر مبيعاً',
+        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80',
+        desc: 'عطر لمسة ورد + ماكرون فرنسي + شمعة فانيليا داخل صندوق وردي بفيونكة ذهبية.',
+        preset: {
+          boxId: 'box-md',
+          shapeId: 'square',
+          items: [
+            { productId: 'prod-5', qty: 1 },
+            { productId: 'prod-2', qty: 1 },
+            { productId: 'prod-11', qty: 1 }
+          ],
+          colors: { exterior: '#F8D7E0', lining: '#FFFFFF', paper: '#FADCE4', ribbon: '#A855F7', decor: '#A855F7' },
+          card: { recipient: 'أغلى إنسانة', message: 'كل عام وأنتِ أجمل أشيائي.. أتمنى لكِ عاماً مليئاً بالسعادة والحب.', template: 'floral', font: 'font-ruqaa', color: '#2D2426' },
+          finishing: { wrapId: 'satin-bow', stickerName: 'صُنع خصيصاً لكِ', customPhoto: '', addons: ['dried-roses', 'led-lights'] }
+        }
+      },
+      {
+        id: 'insp-2',
+        title: 'بوكس الشوكولاتة والقهوة',
+        occasion: 'friends',
+        tag: 'مثالي للأصدقاء',
+        image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=600&q=80',
+        desc: 'شوكولاتة بلجيكية فاخرة + مج سيراميك بيد ذهبية + برواز ذكرى محفور.',
+        preset: {
+          boxId: 'box-md',
+          shapeId: 'rectangle',
+          items: [
+            { productId: 'prod-1', qty: 1 },
+            { productId: 'prod-3', qty: 1 },
+            { productId: 'prod-12', qty: 1 }
+          ],
+          colors: { exterior: '#EDE9FE', lining: '#FDF2F8', paper: '#DFCBB2', ribbon: '#8E293D', decor: '#A855F7' },
+          card: { recipient: 'صديقي الغالي', message: 'وجودك في حياتي هو أجمل هدية. شكراً على كل لحظة حلوة.', template: 'gold-royal', font: 'font-amiri', color: '#2D2426' },
+          finishing: { wrapId: 'wax-seal', stickerName: 'رفيق الدرب', customPhoto: '', addons: ['gold-confetti'] }
+        }
+      },
+      {
+        id: 'insp-3',
+        title: 'بوكس نبض القلب الملكي',
+        occasion: 'love',
+        tag: 'رومانسي فاخر',
+        image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80',
+        desc: 'صندوق على شكل قلب مع سلسلة قلب مطلية بالذهب ودبدوب مخملي وشوكولاتة.',
+        preset: {
+          boxId: 'box-lg',
+          shapeId: 'heart',
+          items: [
+            { productId: 'prod-7', qty: 1 },
+            { productId: 'prod-10', qty: 1 },
+            { productId: 'prod-1', qty: 1 }
+          ],
+          colors: { exterior: '#D97B8E', lining: '#FDF2F5', paper: '#FFFFFF', ribbon: '#A855F7', decor: '#E0A39A' },
+          card: { recipient: 'حبيبتي', message: 'مش مجرد هدية.. دي قطعة من قلبي بتقولك بحبك في كل وقت.', template: 'romantic-blush', font: 'font-ruqaa', color: '#8E293D' },
+          finishing: { wrapId: 'tulle-wrap', stickerName: 'إلى من سكنت القلب', customPhoto: '', addons: ['dried-roses', 'led-lights', 'perfume-spray'] }
+        }
+      }
+    ];
+
+    const OCCASIONS_LIST = [
+      { id: 'birthday', name: 'عيد ميلاد', icon: '🎂', desc: 'احتفل بعام جديد مليء بالبهجة والأمنيات', suggestedBox: 'box-md', suggestedColor: '#F8D7E0' },
+      { id: 'love', name: 'عيد الحب', icon: '💝', desc: 'عبر عن مشاعرك بصندوق رومانسي لا يُنسى', suggestedBox: 'box-lg', suggestedColor: '#D97B8E' },
+      { id: 'graduation', name: 'التخرج والنجاح', icon: '🎓', desc: 'شاركهم فرحة الإنجاز والفخر بأرقى تفاصيل', suggestedBox: 'box-md', suggestedColor: '#263248' },
+      { id: 'mother', name: 'ست الحبايب (الأم)', icon: '🌷', desc: 'لمسة امتنان وحب لأغلى إنسانة في الوجود', suggestedBox: 'box-lg', suggestedColor: '#EDE9FE' },
+      { id: 'friends', name: 'الأصدقاء', icon: '🥂', desc: 'مفاجآت عفوية تخلد أجمل الذكريات معاً', suggestedBox: 'box-sm', suggestedColor: '#B9CBB8' },
+      { id: 'special', name: 'مناسبات خاصة', icon: '✨', desc: 'خطوبة، ترقية، مولود جديد، أو اعتذار لطيف', suggestedBox: 'box-md', suggestedColor: '#E6CFA3' }
+    ];
+
+    const TESTIMONIALS = [
+      { name: 'سارة محمود', city: 'القاهرة', rating: 5, text: 'تجربة خيالية! قدرت أختار لون الصندوق والفيونكة وكل منتج جوه وشفت شكل البوكس لايف قبل ما أطلبه. وصل بنفس الشكل بالظبط!' },
+      { name: 'أحمد طارق', city: 'الإسكندرية', rating: 5, text: 'طلبت بوكس لخطيبتي في عيد ميلادها مع كارت بخط الرقعة وإضاءة LED جوه البوكس. انبهرت بالتفاصيل والتغليف الفاخر.' },
+      { name: 'مريم عبد الرحمن', city: 'الجيزة', rating: 5, text: 'أحلى حاجة إنك بتشوف المساحة المتبقية في البوكس وإنت بتختار الهدايا، مفيش أي حيرة والتوصيل كان في ميعاده بالظبط.' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE & STORAGE MANAGEMENT
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'create_your_gift_v1';
+
+    function getDefaultBuilderState() {
+      return {
+        step: 1,
+        boxId: 'box-md',
+        shapeId: 'square',
+        items: [
+          { productId: 'prod-1', qty: 1 },
+          { productId: 'prod-11', qty: 1 }
+        ],
+        colors: {
+          exterior: '#F8D7E0',
+          lining: '#FDF2F8',
+          paper: '#FFFFFF',
+          ribbon: '#A855F7',
+          decor: '#A855F7'
+        },
+        card: {
+          recipient: '',
+          message: 'مش مجرد هدية.. دي لمستك الخاصة التي تعبر عن أجمل المشاعر.',
+          template: 'floral',
+          font: 'font-ruqaa',
+          color: '#2D2426'
+        },
+        finishing: {
+          wrapId: 'satin-bow',
+          stickerName: '',
+          customPhoto: '',
+          addons: ['dried-roses']
+        }
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            currentView: parsed.currentView || 'home',
+            selectedCategory: 'all',
+            boxes: parsed.boxes || DEFAULT_BOX_TYPES,
+            products: parsed.products || DEFAULT_PRODUCTS,
+            extrasConfig: parsed.extrasConfig || DEFAULT_EXTRAS_CONFIG,
+            coupons: parsed.coupons || [
+              { code: 'GIFT10', discountPercent: 10, active: true, desc: 'خصم 10% ترحيبي على أول تصميم' },
+              { code: 'LOVE20', discountPercent: 20, active: true, desc: 'خصم 20% بمناسبة شهر الحب' }
+            ],
+            builder: parsed.builder || getDefaultBuilderState(),
+            cart: parsed.cart || [],
+            appliedCoupon: parsed.appliedCoupon || null,
+            user: parsed.user || {
+              loggedIn: true,
+              name: 'نور الهدى',
+              email: 'noor@example.com',
+              phone: '01012345678'
+            },
+            savedDesigns: parsed.savedDesigns || [
+              {
+                id: 'design-demo-1',
+                title: 'هدية عيد ميلاد أختي',
+                createdAt: '2026-12-10',
+                config: getDefaultBuilderState()
+              }
+            ],
+            orders: parsed.orders || [
+              {
+                id: 'CYG-8492',
+                date: '2026-12-11',
+                customerName: 'نور الهدى',
+                phone: '01012345678',
+                address: 'المهندسين، الجيزة',
+                paymentMethod: 'الدفع عند الاستلام',
+                statusStep: 2, // 0: قيد المراجعة, 1: تجهيز الصندوق, 2: التغليف واللمسات, 3: خرج للتوصيل, 4: تم التسليم
+                total: 535,
+                summary: 'صندوق متوسط فاخر (مربع كلاسيكي) + 2 منتجات'
+              }
+            ],
+            adminTab: parsed.adminTab || 'products',
+            accountTab: parsed.accountTab || 'designs',
+            editingProductId: null
+          };
+        }
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+
+      return {
+        currentView: 'home',
+        selectedCategory: 'all',
+        boxes: DEFAULT_BOX_TYPES,
+        products: DEFAULT_PRODUCTS,
+        extrasConfig: DEFAULT_EXTRAS_CONFIG,
+        coupons: [
+          { code: 'GIFT10', discountPercent: 10, active: true, desc: 'خصم 10% ترحيبي على أول تصميم' },
+          { code: 'LOVE20', discountPercent: 20, active: true, desc: 'خصم 20% بمناسبة شهر الحب' }
+        ],
+        builder: getDefaultBuilderState(),
+        cart: [],
+        appliedCoupon: null,
+        user: {
+          loggedIn: true,
+          name: 'نور الهدى',
+          email: 'noor@example.com',
+          phone: '01012345678'
+        },
+        savedDesigns: [
+          {
+            id: 'design-demo-1',
+            title: 'هدية عيد ميلاد أختي',
+            createdAt: '2026-12-10',
+            config: getDefaultBuilderState()
+          }
+        ],
+        orders: [
+          {
+            id: 'CYG-8492',
+            date: '2026-12-11',
+            customerName: 'نور الهدى',
+            phone: '01012345678',
+            address: 'المهندسين، الجيزة',
+            paymentMethod: 'الدفع عند الاستلام',
+            statusStep: 2,
+            total: 535,
+            summary: 'صندوق متوسط فاخر (مربع كلاسيكي) + 2 منتجات'
+          }
+        ],
+        adminTab: 'products',
+        accountTab: 'designs',
+        editingProductId: null
+      };
+    }
+
+    let state = loadAppState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCartCount();
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. HELPER FUNCTIONS (Pricing, Capacity, Toast, Navigation)
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white'
+        : 'bg-inkDark text-white border-r-4 border-goldPrimary';
+
+      const icon = type === 'error'
+        ? 'fa-circle-exclamation'
+        : type === 'warning'
+        ? 'fa-triangle-exclamation'
+        : 'fa-sparkles';
+
+      toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icon} text-goldPrimary"></i>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function updateHeaderCartCount() {
+      const badge = document.getElementById('header-cart-count');
+      if (badge) {
+        badge.textContent = state.cart.length;
+      }
+    }
+
+    function calculateDesignBreakdown(design = state.builder) {
+      const box = state.boxes.find(b => b.id === design.boxId) || state.boxes[1];
+      const shape = BOX_SHAPES.find(s => s.id === design.shapeId) || BOX_SHAPES[0];
+      const boxTotal = box.price + shape.extraPrice;
+
+      let productsTotal = 0;
+      let usedCapacity = 0;
+      const resolvedItems = [];
+
+      design.items.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod && item.qty > 0) {
+          const linePrice = prod.price * item.qty;
+          const lineUnits = prod.sizeUnits * item.qty;
+          productsTotal += linePrice;
+          usedCapacity += lineUnits;
+          resolvedItems.push({ ...prod, qty: item.qty, linePrice, lineUnits });
+        }
+      });
+
+      const wrapObj = state.extrasConfig.wrappingStyles.find(w => w.id === design.finishing.wrapId) || state.extrasConfig.wrappingStyles[0];
+      let extrasTotal = wrapObj.price;
+
+      if (design.finishing.stickerName && design.finishing.stickerName.trim() !== '') {
+        extrasTotal += state.extrasConfig.customStickerPrice;
+      }
+      if (design.finishing.customPhoto && design.finishing.customPhoto.trim() !== '') {
+        extrasTotal += state.extrasConfig.customPhotoPrice;
+      }
+      (design.finishing.addons || []).forEach(addonId => {
+        const found = state.extrasConfig.decorAddons.find(a => a.id === addonId);
+        if (found) extrasTotal += found.price;
+      });
+
+      const grandTotal = boxTotal + productsTotal + extrasTotal;
+
+      return {
+        box,
+        shape,
+        boxTotal,
+        productsTotal,
+        extrasTotal,
+        grandTotal,
+        usedCapacity,
+        maxCapacity: box.capacity,
+        remainingCapacity: Math.max(0, box.capacity - usedCapacity),
+        resolvedItems,
+        wrapObj
+      };
+    }
+
+    function navigateTo(view) {
+      state.currentView = view;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToHomeSection(sectionId) {
+      if (state.currentView !== 'home') {
+        state.currentView = 'home';
+        renderApp();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.contains('hidden');
+      const show = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (show) {
+        menu.classList.remove('hidden');
+        icon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LIVE INTERACTIVE GIFT BOX VISUALIZER (Shared across Builder Steps)
+    // -----------------------------------------------------------------------
+    function renderLiveBoxPreviewHTML(design = state.builder, compact = false) {
+      const calc = calculateDesignBreakdown(design);
+      const { colors, card, finishing } = design;
+
+      // Scale based on box size
+      const sizeScale = calc.box.sizeCode === 'small' ? 'max-w-[260px]' : calc.box.sizeCode === 'large' ? 'max-w-[350px]' : 'max-w-[305px]';
+      
+      // Shape styling
+      let shapeClasses = 'rounded-3xl';
+      let aspectClass = 'aspect-square';
+      if (calc.shape.id === 'rectangle') {
+        shapeClasses = 'rounded-3xl';
+        aspectClass = 'aspect-[4/3]';
+      } else if (calc.shape.id === 'round') {
+        shapeClasses = 'rounded-full';
+        aspectClass = 'aspect-square';
+      } else if (calc.shape.id === 'heart') {
+        shapeClasses = 'shape-heart-badge';
+        aspectClass = 'aspect-square';
+      }
+
+      // Card Template styling
+      const cardTpl = CARD_TEMPLATES.find(t => t.id === card.template) || CARD_TEMPLATES[0];
+
+      // Addon flags
+      const hasRoses = finishing.addons.includes('dried-roses');
+      const hasLED = finishing.addons.includes('led-lights');
+      const hasConfetti = finishing.addons.includes('gold-confetti');
+      const hasTulle = finishing.wrapId === 'tulle-wrap';
+      const hasWaxSeal = finishing.wrapId === 'wax-seal';
+
+      return `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-roseBlush/80 shadow-soft">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h3 class="font-extrabold text-inkDark text-base">معاينة صندوقك الحية</h3>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-roseSoft text-roseDeep border border-roseBlush">
+              ${calc.box.name.split('(')[0]} • ${calc.shape.name}
+            </span>
+          </div>
+
+          <!-- Interactive 3D-like Visual Box Stage -->
+          <div class="gift-stage relative bg-gradient-to-b from-beigeLight via-roseSoft/50 to-beigeWarm/60 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[340px] overflow-hidden border border-beigeWarm">
+            
+            <!-- Ambient Soft Glow -->
+            <div class="absolute inset-0 pointer-events-none opacity-40" style="background: radial-gradient(circle at 50% 45%, ${colors.exterior}, transparent 70%);"></div>
+
+            <!-- Tulle Overlay Effect if selected -->
+            ${hasTulle ? `
+              <div class="absolute inset-3 rounded-3xl border-2 border-dashed pointer-events-none z-20 opacity-70" style="border-color: ${colors.ribbon}; background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 100%);"></div>
+            ` : ''}
+
+            <!-- Outer Box Shell -->
+            <div class="gift-box-shell relative w-full ${sizeScale} ${aspectClass} ${shapeClasses} p-3.5 shadow-box3d transition-all duration-500 flex items-center justify-center"
+                 style="background-color: ${colors.exterior}; border: 4px solid ${colors.decor};">
+              
+              <!-- Inner Box Lining -->
+              <div class="relative w-full h-full ${calc.shape.id === 'round' ? 'rounded-full' : 'rounded-2xl'} p-3 flex flex-col justify-between overflow-hidden shadow-inner transition-colors duration-300"
+                   style="background-color: ${colors.lining};">
+                
+                <!-- Crinkled Tissue Paper Layer -->
+                <div class="absolute inset-1.5 ${calc.shape.id === 'round' ? 'rounded-full' : 'rounded-xl'} opacity-65 pointer-events-none border border-dashed"
+                     style="background-color: ${colors.paper}; border-color: ${colors.decor};"></div>
+
+                <!-- LED Fairy Lights Effect -->
+                ${hasLED ? `
+                  <div class="absolute inset-2 pointer-events-none z-10 flex flex-wrap justify-between items-between p-1">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#FCD34D] sparkle-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-200 shadow-[0_0_10px_#FDE68A] sparkle-dot" style="animation-delay:0.4s"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#FCD34D] sparkle-dot" style="animation-delay:0.8s"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-200 shadow-[0_0_10px_#FDE68A] sparkle-dot" style="animation-delay:1.2s"></span>
+                  </div>
+                ` : ''}
+
+                <!-- Gold Confetti Sparkles -->
+                ${hasConfetti ? `
+                  <div class="absolute inset-0 pointer-events-none z-10 opacity-80">
+                    <span class="absolute top-3 left-6 text-[10px]" style="color:${colors.decor}">✦</span>
+                    <span class="absolute bottom-5 right-7 text-xs" style="color:${colors.decor}">✦</span>
+                    <span class="absolute top-1/2 left-3 text-[10px]" style="color:${colors.decor}">●</span>
+                    <span class="absolute top-4 right-1/3 text-[10px]" style="color:${colors.decor}">♦</span>
+                  </div>
+                ` : ''}
+
+                <!-- Dried Roses Corner Accent -->
+                ${hasRoses ? `
+                  <div class="absolute -bottom-1 -left-1 z-20 text-lg drop-shadow pointer-events-none select-none" title="ورد مجفف طبيعي">
+                    🌹🌸
+                  </div>
+                ` : ''}
+
+                <!-- Packed Products Grid Inside Box -->
+                <div class="relative z-10 flex-1 flex flex-wrap items-center justify-center gap-1.5 p-1 overflow-hidden">
+                  ${calc.resolvedItems.length === 0 ? `
+                    <div class="text-center text-xs text-inkMuted/70 px-3">
+                      <i class="fa-solid fa-box-open text-2xl mb-1 block opacity-50"></i>
+                      الصندوق فارغ حالياً.. أضف منتجاتك المفضلة
+                    </div>
+                  ` : calc.resolvedItems.map(item => `
+                    <div class="relative group bg-white/95 backdrop-blur-sm rounded-xl p-1.5 shadow-sm border flex flex-col items-center justify-center transition-transform hover:scale-105"
+                         style="border-color: ${colors.decor}55; min-width: 54px; max-width: 72px;">
+                      <img src="${item.image}" alt="${item.name}"
+                           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                           class="w-9 h-9 object-cover rounded-lg" />
+                      <span class="hidden text-xl">${item.emoji}</span>
+                      <span class="text-[9px] font-bold text-inkDark truncate w-full text-center mt-0.5">${item.name.split(' ')[0]}</span>
+                      ${item.qty > 1 ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center shadow" style="background-color:${colors.ribbon}">${item.qty}</span>` : ''}
+                    </div>
+                  `).join('')}
+
+                  <!-- Custom Photo Frame Mini Preview if uploaded -->
+                  ${finishing.customPhoto ? `
+                    <div class="bg-white p-1 rounded-lg shadow border-2 rotate-3" style="border-color: ${colors.decor}">
+                      <img src="${finishing.customPhoto}" alt="صورة مخصصة" class="w-9 h-9 object-cover rounded" />
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Greeting Card Mini Preview Inside Box -->
+                <div class="relative z-20 mx-auto mt-1 px-2.5 py-1.5 rounded-lg shadow-md border text-center max-w-[88%] transition-all"
+                     style="background: ${cardTpl.bg}; border-color: ${cardTpl.border};">
+                  <p class="text-[9px] font-bold opacity-75" style="color: ${card.color}">
+                    ${card.recipient ? `إلى: ${card.recipient}` : 'كارت الإهداء الخاص'}
+                  </p>
+                  <p class="${card.font} text-[11px] leading-tight line-clamp-1" style="color: ${card.color}">
+                    ${card.message || 'اكتب رسالتك هنا...'}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Crossed Ribbon & Center Bow Overlay -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-30">
+                <!-- Horizontal & Vertical Subtle Ribbon Straps on Edges -->
+                <div class="absolute top-0 bottom-0 w-3.5 opacity-85 shadow-sm" style="background-color: ${colors.ribbon};"></div>
+                <div class="absolute left-0 right-0 h-3.5 opacity-85 shadow-sm" style="background-color: ${colors.ribbon};"></div>
+                
+                <!-- Center Bow / Wax Seal Emblem -->
+                <div class="relative w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-2 border-white/80 transform transition-transform hover:scale-110"
+                     style="background-color: ${colors.ribbon};">
+                  <i class="fa-solid ${hasWaxSeal ? 'fa-stamp' : 'fa-ribbon'} text-white text-lg drop-shadow"></i>
+                </div>
+              </div>
+
+              <!-- Custom Name Sticker Badge -->
+              ${finishing.stickerName ? `
+                <div class="absolute -top-3 right-3 z-30 px-3 py-1 rounded-full text-[11px] font-extrabold shadow-md border bg-white text-inkDark flex items-center gap-1"
+                     style="border-color: ${colors.decor};">
+                  <i class="fa-solid fa-tag text-[10px]" style="color: ${colors.ribbon}"></i>
+                  <span>${finishing.stickerName}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Capacity & Live Price Bar -->
+          <div class="mt-4 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-inkMuted">المساحة المستخدمة داخل الصندوق:</span>
+                <span class="${calc.usedCapacity > calc.maxCapacity ? 'text-red-600' : 'text-roseDeep'}">
+                  ${calc.usedCapacity} / ${calc.maxCapacity} وحدات
+                </span>
+              </div>
+              <div class="w-full h-2.5 bg-beigeWarm rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${calc.usedCapacity >= calc.maxCapacity ? 'bg-goldPrimary' : 'bg-gradient-to-l from-roseAccent to-roseDeep'}"
+                     style="width: ${Math.min(100, Math.round((calc.usedCapacity / calc.maxCapacity) * 100))}%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-beigeWarm">
+              <div>
+                <span class="text-xs text-inkMuted block">الإجمالي التقديري للهدية</span>
+                <span class="text-2xl font-extrabold text-inkDark">${calc.grandTotal} <span class="text-sm font-bold text-goldDark">ج.م</span></span>
+              </div>
+              <div class="text-left text-[11px] text-inkMuted space-y-0.5">
+                <div>الصندوق: <strong class="text-inkDark">${calc.boxTotal} ج.م</strong></div>
+                <div>المنتجات: <strong class="text-inkDark">${calc.productsTotal} ج.م</strong></div>
+                <div>التغليف والإضافات: <strong class="text-inkDark">${calc.extrasTotal} ج.م</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. VIEW 1: HOME PAGE (الصفحة الرئيسية)
+    // -----------------------------------------------------------------------
+    function renderHomeView() {
+      const bestsellers = state.products.slice(0, 4);
+
+      return `
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden bg-gradient-to-bl from-roseSoft via-beigeLight to-roseBlush/40 pt-10 pb-16 lg:py-20 border-b border-roseBlush/60">
+          <!-- Decorative Blobs -->
+          <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-roseBlush/40 blur-3xl pointer-events-none"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-goldPrimary/10 blur-3xl pointer-events-none"></div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              
+              <!-- Hero Text -->
+              <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-goldPrimary/40 shadow-sm text-xs sm:text-sm font-bold text-goldDark">
+                  <i class="fa-solid fa-sparkles text-goldPrimary"></i>
+                  <span>تجربة تصميم الهدايا التفاعلية الأولى من نوعها</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-inkDark leading-tight">
+                  مش مجرد هدية..
+                  <span class="block text-transparent bg-clip-text bg-gradient-to-l from-roseDeep via-roseAccent to-goldDark mt-2">
+                    دي لمستك الخاصة
+                  </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-inkMuted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                  في <strong class="text-inkDark">«اصنع هديتك | Create Your Gift»</strong>، أنت الفنان! اختر حجم وشكل الصندوق، انتقِ الهدايا بعناية، نسّق ألوان الشرائط والبطانة، واكتب رسالتك بخط عربي ساحر مع معاينة حية لكل تفصيلة.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                  <button onclick="navigateTo('builder')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-roseDeep via-roseAccent to-goldDark text-white font-extrabold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>ابدأ تصميم هديتك</span>
+                  </button>
+                  <button onclick="scrollToHomeSection('inspirations-section')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-roseSoft text-inkDark font-bold text-base border border-roseBlush shadow-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gift text-roseDeep"></i>
+                    <span>استلهم من الصناديق الجاهزة</span>
+                  </button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-right">
+                  <div class="bg-white/70 rounded-2xl p-3 border border-roseBlush/50">
+                    <span class="block text-lg font-extrabold text-roseDeep">+15,000</span>
+                    <span class="text-xs text-inkMuted font-semibold">هدية صُممت بحب</span>
+                  </div>
+                  <div class="bg-white/70 rounded-2xl p-3 border border-roseBlush/50">
+                    <span class="block text-lg font-extrabold text-goldDark">6 خطوات</span>
+                    <span class="text-xs text-inkMuted font-semibold">معاينة حية ومباشرة</span>
+                  </div>
+                  <div class="bg-white/70 rounded-2xl p-3 border border-roseBlush/50">
+                    <span class="block text-lg font-extrabold text-inkDark">تغليف ملكي</span>
+                    <span class="text-xs text-inkMuted font-semibold">كارت وخط عربي مخصص</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Visual Showcase -->
+              <div class="lg:col-span-5">
+                <div class="relative animate-float">
+                  <div class="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
+                    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85"
+                         onerror="this.src='https://placehold.co/600x500/F8D7E0/2D2426?text=Create+Your+Gift'"
+                         alt="صندوق هدايا فاخر"
+                         class="w-full h-[360px] sm:h-[420px] object-cover" />
+                    <div class="p-5 bg-gradient-to-t from-white via-white to-roseSoft/40 flex items-center justify-between">
+                      <div>
+                        <span class="text-xs font-bold text-goldDark">تصميم تفاعلي 100%</span>
+                        <h3 class="font-extrabold text-inkDark text-base">صندوق ملكي بفيونكة ذهبية</h3>
+                      </div>
+                      <button onclick="navigateTo('builder')" class="px-4 py-2 rounded-xl bg-roseSoft text-roseDeep font-bold text-xs hover:bg-roseBlush transition-colors">
+                        صمّم مثله ←
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Floating Mini Badge -->
+                  <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-5 bg-white px-4 py-3 rounded-2xl shadow-soft border border-goldPrimary/30">
+                    <div class="w-10 h-10 rounded-xl bg-roseSoft text-roseDeep flex items-center justify-center text-lg">
+                      💌
+                    </div>
+                    <div>
+                      <p class="text-xs font-extrabold text-inkDark">رسالتك الخاصة</p>
+                      <p class="text-[11px] text-inkMuted">بخط الرقعة والأميري مجاناً</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- OCCASIONS SECTION (قسم المناسبات) -->
+        <section id="occasions-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-roseDeep bg-roseSoft px-3.5 py-1 rounded-full">لكل لحظة حكاية</span>
+            <h2 class="text-3xl font-extrabold text-inkDark mt-3">اختر المناسبة لنجهز لك البداية</h2>
+            <p class="text-sm text-inkMuted mt-2">انقر على المناسبة التي تحتفل بها وسنقترح عليك حجم الصندوق والألوان المثالية فوراً.</p>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            ${OCCASIONS_LIST.map(occ => `
+              <button onclick="startWithOccasion('${occ.id}')" class="group bg-white hover:bg-gradient-to-b hover:from-white hover:to-roseSoft rounded-3xl p-5 border border-beigeWarm hover:border-roseAccent shadow-sm hover:shadow-soft transition-all text-center flex flex-col items-center">
+                <div class="w-14 h-14 rounded-2xl bg-roseSoft group-hover:scale-110 transition-transform flex items-center justify-center text-3xl mb-3 shadow-inner">
+                  ${occ.icon}
+                </div>
+                <h3 class="font-extrabold text-inkDark text-base mb-1">${occ.name}</h3>
+                <p class="text-xs text-inkMuted leading-relaxed">${occ.desc}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- READY GIFT BOX INSPIRATIONS (نماذج صناديق الهدايا) -->
+        <section id="inspirations-section" class="py-16 bg-white/70 border-y border-roseBlush/50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+              <div>
+                <span class="text-xs font-extrabold text-goldDark bg-beigeWarm px-3.5 py-1 rounded-full">إلهام جاهز للتعديل</span>
+                <h2 class="text-3xl font-extrabold text-inkDark mt-3">نماذج من صناديق الهدايا المصممة</h2>
+                <p class="text-sm text-inkMuted mt-1">يمكنك اختيار أي نموذج وفتحه داخل المصمم لتعديل ألوانه ومنتجاته ورسالته كما تحب.</p>
+              </div>
+              <button onclick="navigateTo('builder')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-inkDark text-white text-sm font-bold hover:bg-roseDeep transition-colors">
+                أو ابدأ من الصفر ←
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+              ${READY_INSPIRATIONS.map(insp => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-beigeWarm shadow-soft hover:shadow-xl transition-all flex flex-col">
+                  <div class="relative h-56 overflow-hidden">
+                    <img src="${insp.image}"
+                         onerror="this.src='https://placehold.co/600x400/EDE9FE/2D2426?text=Gift+Box'"
+                         alt="${insp.title}"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-roseDeep text-xs font-extrabold shadow">
+                      ${insp.tag}
+                    </span>
+                  </div>
+                  <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 class="text-xl font-extrabold text-inkDark mb-2">${insp.title}</h3>
+                      <p class="text-sm text-inkMuted leading-relaxed mb-5">${insp.desc}</p>
+                    </div>
+                    <button onclick="loadInspirationPreset('${insp.id}')" class="w-full py-3 rounded-2xl bg-roseSoft hover:bg-roseAccent text-roseDeep hover:text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i>
+                      <span>تخصيص هذا الصندوق في المصمم</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- BESTSELLING GIFT ITEMS (الهدايا الأكثر طلباً) -->
+        <section id="bestsellers-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold text-roseDeep bg-roseSoft px-3.5 py-1 rounded-full">مختارات العملاء</span>
+            <h2 class="text-3xl font-extrabold text-inkDark mt-3">المنتجات الأكثر طلباً داخل الصناديق</h2>
+            <p class="text-sm text-inkMuted mt-2">أضف أي منتج مباشرة إلى صندوق هديتك الحالي وابدأ التنسيق.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${bestsellers.map(prod => `
+              <div class="bg-white rounded-3xl p-4 border border-beigeWarm shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                <div>
+                  <div class="relative h-48 rounded-2xl overflow-hidden bg-beigeLight mb-4">
+                    <img src="${prod.image}"
+                         onerror="this.src='https://placehold.co/400x400/FDF2F5/2D2426?text=${encodeURIComponent(prod.emoji)}'"
+                         alt="${prod.name}"
+                         class="w-full h-full object-cover" />
+                    <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-white/90 text-inkDark text-xs font-extrabold shadow">
+                      ${prod.price} ج.م
+                    </span>
+                  </div>
+                  <h3 class="font-extrabold text-inkDark text-base mb-1">${prod.name}</h3>
+                  <p class="text-xs text-inkMuted line-clamp-2 mb-4">${prod.desc}</p>
+                </div>
+                <button onclick="quickAddProductAndBuild('${prod.id}')" class="w-full py-2.5 rounded-xl bg-beigeLight hover:bg-goldPrimary text-inkDark hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>أضفه لصندوقي وابدأ التصميم</span>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- CUSTOMER TESTIMONIALS (آراء العملاء) -->
+        <section class="py-16 bg-gradient-to-t from-roseSoft/70 to-beigeLight border-t border-roseBlush/60">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10">
+              <h2 class="text-3xl font-extrabold text-inkDark">قصص سعادة صنعها عملاؤنا</h2>
+              <p class="text-sm text-inkMuted mt-2">آراء حقيقية ممن جربوا متعة تصميم هداياهم بأنفسهم.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${TESTIMONIALS.map(rev => `
+                <div class="bg-white rounded-3xl p-6 border border-roseBlush/60 shadow-soft">
+                  <div class="flex items-center gap-1 text-goldPrimary mb-3 text-sm">
+                    ${'<i class="fa-solid fa-star"></i>'.repeat(rev.rating)}
+                  </div>
+                  <p class="text-sm text-inkDark leading-relaxed mb-5">"${rev.text}"</p>
+                  <div class="flex items-center gap-3 pt-3 border-t border-beigeWarm">
+                    <div class="w-10 h-10 rounded-full bg-roseSoft text-roseDeep font-extrabold flex items-center justify-center">
+                      ${rev.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm text-inkDark">${rev.name}</h4>
+                      <span class="text-xs text-inkMuted">${rev.city}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. VIEW 2: INTERACTIVE 6-STEP GIFT BOX BUILDER (مصمم صندوق الهدايا)
+    // -----------------------------------------------------------------------
+    function renderBuilderView() {
+      const step = state.builder.step;
+      const calc = calculateDesignBreakdown(state.builder);
+
+      const stepsMeta = [
+        { num: 1, title: 'اختيار الصندوق', icon: 'fa-box-open' },
+        { num: 2, title: 'اختيار المنتجات', icon: 'fa-gifts' },
+        { num: 3, title: 'تنسيق الألوان', icon: 'fa-palette' },
+        { num: 4, title: 'رسالة الإهداء', icon: 'fa-envelope-open-text' },
+        { num: 5, title: 'اللمسات النهائية', icon: 'fa-wand-magic-sparkles' },
+        { num: 6, title: 'المعاينة الشاملة', icon: 'fa-check-double' }
+      ];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          
+          <!-- Stepper Header -->
+          <div class="bg-white rounded-3xl p-4 sm:p-6 border border-roseBlush/70 shadow-soft mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-inkDark">مصمم صندوق الهدايا التفاعلي</h1>
+                <p class="text-xs sm:text-sm text-inkMuted">صمّم هديتك خطوة بخطوة وشاهد النتيجة تتشكل أمام عينيك مباشرة.</p>
+              </div>
+              <button onclick="resetBuilder()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-beigeLight hover:bg-roseSoft text-xs font-bold text-inkMuted hover:text-roseDeep transition-colors">
+                <i class="fa-solid fa-rotate-right ml-1"></i> إعادة ضبط التصميم
+              </button>
+            </div>
+
+            <!-- 6 Steps Progress Bar -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              ${stepsMeta.map(s => {
+                const isActive = s.num === step;
+                const isDone = s.num < step;
+                return `
+                  <button onclick="goToBuilderStep(${s.num})"
+                          class="flex flex-col sm:flex-row items-center justify-center gap-2 p-2.5 rounded-2xl border text-xs font-bold transition-all
+                          ${isActive
+                            ? 'bg-gradient-to-l from-roseDeep to-roseAccent text-white border-roseDeep shadow-md scale-[1.02]'
+                            : isDone
+                            ? 'bg-roseSoft text-roseDeep border-roseBlush'
+                            : 'bg-beigeLight/60 text-inkMuted border-beigeWarm hover:bg-beigeLight'}">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-extrabold
+                          ${isActive ? 'bg-white text-roseDeep' : isDone ? 'bg-roseDeep text-white' : 'bg-white text-inkMuted'}">
+                      ${isDone ? '<i class="fa-solid fa-check"></i>' : s.num}
+                    </span>
+                    <span class="truncate">${s.title}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Main Split Workspace: Controls (Left/Right in RTL) + Sticky Live Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Active Step Controls Column -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white rounded-3xl p-5 sm:p-7 border border-beigeWarm shadow-soft">
+                ${renderBuilderStepContent(step, calc)}
+              </div>
+
+              <!-- Bottom Navigation Buttons -->
+              <div class="flex items-center justify-between gap-4 bg-white rounded-2xl p-4 border border-roseBlush/60 shadow-sm">
+                <button onclick="goToBuilderStep(${step - 1})"
+                        ${step === 1 ? 'disabled' : ''}
+                        class="px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition-all
+                        ${step === 1 ? 'opacity-40 cursor-not-allowed bg-beigeLight text-inkMuted' : 'bg-beigeLight hover:bg-beigeWarm text-inkDark'}">
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <span>الخطوة السابقة</span>
+                </button>
+
+                <span class="text-xs font-extrabold text-inkMuted">الخطوة ${step} من 6</span>
+
+                ${step < 6 ? `
+                  <button onclick="goToBuilderStep(${step + 1})"
+                          class="px-6 py-3 rounded-xl bg-gradient-to-l from-roseDeep to-roseAccent hover:opacity-95 text-white font-extrabold text-sm shadow flex items-center gap-2 transition-all">
+                    <span>الخطوة التالية</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                ` : `
+                  <button onclick="addCurrentDesignToCart()"
+                          class="px-6 py-3 rounded-xl bg-gradient-to-l from-goldDark to-goldPrimary hover:opacity-95 text-white font-extrabold text-sm shadow-lg flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>أضف للسلة الآن</span>
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Live Preview Column (Sticky on Desktop) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+              ${renderLiveBoxPreviewHTML(state.builder)}
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBuilderStepContent(step, calc) {
+      // STEP 1: BOX SIZE & SHAPE
+      if (step === 1) {
+        return `
+          <div class="space-y-7">
+            <div>
+              <h2 class="text-xl font-extrabold text-inkDark flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-roseSoft text-roseDeep flex items-center justify-center text-sm">1</span>
+                اختر حجم الصندوق المناسب لهديتك
+              </h2>
+              <p class="text-xs text-inkMuted mt-1">كل حجم يحدد عدد المنتجات التي يمكن وضعها بداخله بأناقة.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                ${state.boxes.map(box => {
+                  const selected = state.builder.boxId === box.id;
+                  return `
+                    <button onclick="selectBoxSize('${box.id}')"
+                            class="text-right p-4 rounded-2xl border-2 transition-all flex flex-col justify-between
+                            ${selected ? 'border-roseDeep bg-roseSoft/60 shadow-md' : 'border-beigeWarm bg-beigeLight/40 hover:border-roseBlush'}">
+                      <div>
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${selected ? 'bg-roseDeep text-white' : 'bg-white text-inkMuted'}">
+                            سعة ${box.capacity} وحدات
+                          </span>
+                          ${selected ? '<i class="fa-solid fa-circle-check text-roseDeep"></i>' : ''}
+                        </div>
+                        <h3 class="font-extrabold text-inkDark text-base mb-1">${box.name}</h3>
+                        <p class="text-xs text-inkMuted leading-relaxed mb-3">${box.desc}</p>
+                      </div>
+                      <div class="pt-2 border-t border-beigeWarm flex items-center justify-between">
+                        <span class="text-[11px] text-inkMuted">${box.dimensions}</span>
+                        <span class="font-extrabold text-goldDark text-base">${box.price} ج.م</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-beigeWarm">
+              <h2 class="text-xl font-extrabold text-inkDark flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-roseSoft text-roseDeep flex items-center justify-center text-sm">2</span>
+                اختر شكل الصندوق الهندسي
+              </h2>
+              <p class="text-xs text-inkMuted mt-1">اختر الشكل الذي يعبر عن ذوقك وطبيعة المناسبة.</p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-4">
+                ${BOX_SHAPES.map(shape => {
+                  const selected = state.builder.shapeId === shape.id;
+                  return `
+                    <button onclick="selectBoxShape('${shape.id}')"
+                            class="p-4 rounded-2xl border-2 text-center transition-all flex flex-col items-center
+                            ${selected ? 'border-goldPrimary bg-beigeLight shadow-md' : 'border-beigeWarm bg-white hover:border-roseBlush'}">
+                      <div class="w-12 h-12 rounded-2xl mb-2.5 flex items-center justify-center text-xl
+                                  ${selected ? 'bg-goldPrimary text-white' : 'bg-roseSoft text-roseDeep'}">
+                        <i class="fa-solid ${shape.icon}"></i>
+                      </div>
+                      <h4 class="font-extrabold text-sm text-inkDark">${shape.name}</h4>
+                      <span class="text-xs font-bold text-goldDark mt-1">
+                        ${shape.extraPrice === 0 ? 'مشمول' : `+${shape.extraPrice} ج.م`}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 2: SELECT PRODUCTS & CAPACITY METER
+      if (step === 2) {
+        const filteredProducts = state.selectedCategory === 'all'
+          ? state.products
+          : state.products.filter(p => p.category === state.selectedCategory);
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xl font-extrabold text-inkDark">اختر المنتجات لملء صندوقك</h2>
+                <p class="text-xs text-inkMuted">المساحة المتاحة: <strong class="text-roseDeep">${calc.remainingCapacity} وحدات</strong> من أصل ${calc.maxCapacity} وحدات.</p>
+              </div>
+              <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-beigeLight text-inkDark border border-beigeWarm">
+                عدد القطع المختارة: ${calc.resolvedItems.reduce((acc, i) => acc + i.qty, 0)}
+              </span>
+            </div>
+
+            <!-- Selected Items Summary Bar -->
+            ${calc.resolvedItems.length > 0 ? `
+              <div class="bg-roseSoft/60 rounded-2xl p-3.5 border border-roseBlush">
+                <p class="text-xs font-extrabold text-roseDeep mb-2">محتويات صندوقك الحالية:</p>
+                <div class="flex flex-wrap gap-2">
+                  ${calc.resolvedItems.map(item => `
+                    <div class="bg-white px-3 py-1.5 rounded-xl border border-roseBlush flex items-center gap-2 text-xs shadow-sm">
+                      <span class="font-bold text-inkDark">${item.name.split('(')[0]}</span>
+                      <div class="flex items-center gap-1 bg-beigeLight rounded-lg px-1.5 py-0.5">
+                        <button onclick="changeBuilderProductQty('${item.id}', -1)" class="w-5 h-5 rounded hover:bg-roseBlush text-roseDeep font-bold">-</button>
+                        <span class="font-extrabold px-1">${item.qty}</span>
+                        <button onclick="changeBuilderProductQty('${item.id}', 1)" class="w-5 h-5 rounded hover:bg-roseBlush text-roseDeep font-bold">+</button>
+                      </div>
+                      <button onclick="removeBuilderProduct('${item.id}')" class="text-red-500 hover:text-red-700 mr-1" title="حذف">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Category Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${PRODUCT_CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat.id;
+                return `
+                  <button onclick="setProductCategory('${cat.id}')"
+                          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5
+                          ${active ? 'bg-inkDark text-white shadow' : 'bg-beigeLight text-inkMuted hover:bg-roseSoft hover:text-inkDark'}">
+                    <i class="fa-solid ${cat.icon}"></i>
+                    <span>${cat.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[540px] overflow-y-auto pl-1">
+              ${filteredProducts.map(prod => {
+                const existing = state.builder.items.find(i => i.productId === prod.id);
+                const qty = existing ? existing.qty : 0;
+                const canFit = calc.remainingCapacity >= prod.sizeUnits;
+
+                return `
+                  <div class="rounded-2xl border ${qty > 0 ? 'border-roseAccent bg-roseSoft/30' : 'border-beigeWarm bg-white'} p-3.5 flex gap-3.5 items-center transition-all">
+                    <img src="${prod.image}"
+                         onerror="this.src='https://placehold.co/200x200/FDF2F5/2D2426?text=${encodeURIComponent(prod.emoji)}'"
+                         alt="${prod.name}"
+                         class="w-20 h-20 rounded-xl object-cover shrink-0 border border-beigeWarm" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-beigeLight text-inkMuted">
+                          الحجم: ${prod.sizeUnits} وحدة
+                        </span>
+                        <span class="text-xs font-extrabold text-goldDark">${prod.price} ج.م</span>
+                      </div>
+                      <h4 class="font-extrabold text-sm text-inkDark truncate mt-1" title="${prod.name}">${prod.name}</h4>
+                      <p class="text-[11px] text-inkMuted line-clamp-1 mt-0.5">${prod.desc}</p>
+
+                      <div class="mt-2.5 flex items-center justify-between">
+                        ${qty > 0 ? `
+                          <div class="flex items-center gap-2 bg-white border border-roseBlush rounded-xl px-2 py-1">
+                            <button onclick="changeBuilderProductQty('${prod.id}', -1)" class="w-6 h-6 rounded-lg bg-roseSoft text-roseDeep font-bold hover:bg-roseBlush">-</button>
+                            <span class="text-xs font-extrabold px-1">${qty}</span>
+                            <button onclick="changeBuilderProductQty('${prod.id}', 1)" ${!canFit ? 'disabled' : ''} class="w-6 h-6 rounded-lg ${canFit ? 'bg-roseSoft text-roseDeep hover:bg-roseBlush' : 'bg-gray-100 text-gray-400 cursor-not-allowed'} font-bold">+</button>
+                          </div>
+                        ` : `
+                          <button onclick="changeBuilderProductQty('${prod.id}', 1)"
+                                  ${!canFit ? 'disabled' : ''}
+                                  class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5
+                                  ${canFit ? 'bg-roseSoft hover:bg-roseDeep text-roseDeep hover:text-white' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>${canFit ? 'إضافة للصندوق' : 'لا توجد مساحة'}</span>
+                          </button>
+                        `}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 3: COLOR CUSTOMIZATION
+      if (step === 3) {
+        const colorGroups = [
+          { key: 'exterior', title: 'لون الصندوق الخارجي', palette: COLOR_PALETTES.boxExterior },
+          { key: 'lining', title: 'لون البطانة الداخلية المخملية', palette: COLOR_PALETTES.boxLining },
+          { key: 'paper', title: 'لون ورق التغليف الداخلي', palette: COLOR_PALETTES.wrappingPaper },
+          { key: 'ribbon', title: 'لون الشريط والفيونكة', palette: COLOR_PALETTES.ribbon },
+          { key: 'decor', title: 'لون الزينة والإضافات المعدنية', palette: COLOR_PALETTES.decorations }
+        ];
+
+        return `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-inkDark">نسّق ألوان الصندوق والتغليف</h2>
+              <p class="text-xs text-inkMuted mt-1">انقر على أي لون وشاهد انعكاسه الفوري على معاينة الصندوق.</p>
+            </div>
+
+            <div class="space-y-5">
+              ${colorGroups.map(group => `
+                <div class="p-4 rounded-2xl bg-beigeLight/50 border border-beigeWarm">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-extrabold text-sm text-inkDark">${group.title}</h3>
+                    <span class="text-xs font-bold text-roseDeep">
+                      ${group.palette.find(c => c.hex === state.builder.colors[group.key])?.name || 'مخصص'}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-3">
+                    ${group.palette.map(swatch => {
+                      const isSelected = state.builder.colors[group.key] === swatch.hex;
+                      return `
+                        <button onclick="setBuilderColor('${group.key}', '${swatch.hex}')"
+                                class="group flex items-center gap-2 px-3 py-2 rounded-xl border transition-all
+                                ${isSelected ? 'bg-white border-inkDark shadow-sm scale-105' : 'bg-white/70 border-beigeWarm hover:bg-white'}">
+                          <span class="w-6 h-6 rounded-full border border-black/15 shadow-inner shrink-0" style="background-color: ${swatch.hex};"></span>
+                          <span class="text-xs font-bold text-inkDark">${swatch.name}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 4: PERSONAL GREETING CARD
+      if (step === 4) {
+        const { card } = state.builder;
+        const activeTpl = CARD_TEMPLATES.find(t => t.id === card.template) || CARD_TEMPLATES[0];
+        const textColors = [
+          { name: 'أسود فحمي', hex: '#2D2426' },
+          { name: 'ذهبي ملكي', hex: '#9A771C' },
+          { name: 'عنابي دافئ', hex: '#8E293D' },
+          { name: 'كحلي كلاسيكي', hex: '#1E3A5F' }
+        ];
+
+        return `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-inkDark">اكتب رسالتك الشخصية على كارت الإهداء</h2>
+              <p class="text-xs text-inkMuted mt-1">كلماتك الصادقة هي روح الهدية.. اختر تصميم الكارت ونوع الخط العربي.</p>
+            </div>
+
+            <!-- Live Large Card Preview -->
+            <div class="p-6 sm:p-8 rounded-3xl border-2 shadow-md text-center transition-all"
+                 style="background: ${activeTpl.bg}; border-color: ${activeTpl.border};">
+              <div class="text-2xl mb-2">${activeTpl.icon}</div>
+              <p class="text-xs font-extrabold tracking-wide mb-2 opacity-80" style="color: ${card.color};">
+                ${card.recipient ? `إلى: ${card.recipient}` : 'إلى من يسكن القلب...'}
+              </p>
+              <p class="${card.font} text-xl sm:text-2xl leading-relaxed min-h-[72px] flex items-center justify-center px-2" style="color: ${card.color};">
+                "${card.message || 'اكتب رسالتك هنا لتظهر على الكارت...'}"
+              </p>
+              <div class="mt-4 pt-2 border-t border-black/10 text-[11px] font-bold opacity-60" style="color: ${card.color};">
+                اصنع هديتك • Create Your Gift
+              </div>
+            </div>
+
+            <!-- Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-inkDark mb-1.5">اسم الشخص المستلم للهدية</label>
+                <input type="text"
+                       value="${card.recipient}"
+                       oninput="updateBuilderCard('recipient', this.value)"
+                       placeholder="مثال: أمي الغالية / سارة / أحمد"
+                       class="w-full px-4 py-3 rounded-xl bg-beigeLight border border-beigeWarm focus:border-roseAccent focus:bg-white focus:outline-none text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-inkDark mb-1.5">نوع الخط العربي</label>
+                <select onchange="updateBuilderCard('font', this.value)"
+                        class="w-full px-4 py-3 rounded-xl bg-beigeLight border border-beigeWarm focus:border-roseAccent focus:bg-white focus:outline-none text-sm font-bold">
+                  ${CARD_FONTS.map(f => `
+                    <option value="${f.id}" ${card.font === f.id ? 'selected' : ''}>${f.name}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-inkDark mb-1.5">نص الرسالة الشخصية</label>
+              <textarea rows="3"
+                        oninput="updateBuilderCard('message', this.value)"
+                        placeholder="اكتب مشاعرك وأمنياتك الجميلة هنا..."
+                        class="w-full px-4 py-3 rounded-xl bg-beigeLight border border-beigeWarm focus:border-roseAccent focus:bg-white focus:outline-none text-sm leading-relaxed">${card.message}</textarea>
+            </div>
+
+            <!-- Card Template & Text Color -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-inkDark mb-2">تصميم كارت الإهداء</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${CARD_TEMPLATES.map(tpl => `
+                    <button onclick="updateBuilderCard('template', '${tpl.id}')"
+                            class="p-2.5 rounded-xl border text-right text-xs font-bold flex items-center gap-2 transition-all
+                            ${card.template === tpl.id ? 'border-roseDeep bg-roseSoft text-roseDeep' : 'border-beigeWarm bg-white text-inkDark'}">
+                      <span>${tpl.icon}</span>
+                      <span class="truncate">${tpl.name}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-inkDark mb-2">لون خط الكتابة</label>
+                <div class="flex flex-wrap gap-2">
+                  ${textColors.map(tc => `
+                    <button onclick="updateBuilderCard('color', '${tc.hex}')"
+                            class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2
+                            ${card.color === tc.hex ? 'border-inkDark bg-beigeLight shadow-sm' : 'border-beigeWarm bg-white'}">
+                      <span class="w-4 h-4 rounded-full" style="background-color:${tc.hex}"></span>
+                      <span>${tc.name}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 5: FINISHING TOUCHES
+      if (step === 5) {
+        const { finishing } = state.builder;
+
+        return `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-inkDark">اللمسات النهائية الساحرة</h2>
+              <p class="text-xs text-inkMuted mt-1">أضف التفاصيل التي تجعل لحظة فتح الصندوق تجربة لا تُنسى.</p>
+            </div>
+
+            <!-- Wrapping Style -->
+            <div>
+              <h3 class="text-sm font-extrabold text-inkDark mb-3">1. اختر أسلوب التغليف الخارجي</h3>
+              <div class="space-y-2.5">
+                ${state.extrasConfig.wrappingStyles.map(ws => {
+                  const selected = finishing.wrapId === ws.id;
+                  return `
+                    <button onclick="updateBuilderFinishing('wrapId', '${ws.id}')"
+                            class="w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3
+                            ${selected ? 'border-roseDeep bg-roseSoft/50' : 'border-beigeWarm bg-white hover:border-roseBlush'}">
+                      <div>
+                        <h4 class="font-extrabold text-sm text-inkDark">${ws.name}</h4>
+                        <p class="text-xs text-inkMuted mt-0.5">${ws.desc}</p>
+                      </div>
+                      <span class="text-xs font-extrabold px-3 py-1 rounded-full ${ws.price === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-beigeLight text-goldDark'}">
+                        ${ws.price === 0 ? 'مجاناً' : `+${ws.price} ج.م`}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Custom Name Sticker & Custom Photo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-beigeWarm">
+              <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-extrabold text-inkDark">2. استيكر مخصص بالاسم على الصندوق</label>
+                  <span class="text-[11px] font-bold text-goldDark">+${state.extrasConfig.customStickerPrice} ج.م</span>
+                </div>
+                <input type="text"
+                       value="${finishing.stickerName}"
+                       oninput="updateBuilderFinishing('stickerName', this.value)"
+                       placeholder="اكتب الاسم المطبوع على الاستيكر..."
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beigeWarm text-xs font-bold focus:outline-none focus:border-roseAccent" />
+              </div>
+
+              <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-extrabold text-inkDark">3. إضافة صورة تذكارية مطبوعة</label>
+                  <span class="text-[11px] font-bold text-goldDark">+${state.extrasConfig.customPhotoPrice} ج.م</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 cursor-pointer px-3 py-2.5 rounded-xl bg-white border border-dashed border-roseAccent text-center text-xs font-bold text-roseDeep hover:bg-roseSoft transition-colors">
+                    <i class="fa-solid fa-cloud-arrow-up ml-1"></i>
+                    <span>${finishing.customPhoto ? 'تغيير الصورة' : 'اختر صورة من جهازك'}</span>
+                    <input type="file" accept="image/*" onchange="handleBuilderPhotoUpload(event)" class="hidden" />
+                  </label>
+                  ${finishing.customPhoto ? `
+                    <button onclick="updateBuilderFinishing('customPhoto', '')" class="p-2.5 rounded-xl bg-red-50 text-red-600 text-xs" title="إزالة الصورة">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative Addons -->
+            <div class="pt-3 border-t border-beigeWarm">
+              <h3 class="text-sm font-extrabold text-inkDark mb-3">4. لمسات ديكورية داخل الصندوق</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.extrasConfig.decorAddons.map(addon => {
+                  const checked = finishing.addons.includes(addon.id);
+                  return `
+                    <button onclick="toggleBuilderAddon('${addon.id}')"
+                            class="p-3.5 rounded-2xl border-2 text-right transition-all flex items-center justify-between gap-2
+                            ${checked ? 'border-goldPrimary bg-beigeLight shadow-sm' : 'border-beigeWarm bg-white hover:border-roseBlush'}">
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-xl">${addon.icon}</span>
+                        <div>
+                          <span class="block text-xs font-extrabold text-inkDark">${addon.name}</span>
+                          <span class="text-[11px] font-bold text-goldDark">+${addon.price} ج.م</span>
+                        </div>
+                      </div>
+                      <div class="w-5 h-5 rounded-md flex items-center justify-center border ${checked ? 'bg-goldPrimary border-goldPrimary text-white' : 'border-gray-300'}">
+                        ${checked ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 6: COMPREHENSIVE FINAL PREVIEW & ACTIONS
+      if (step === 6) {
+        return `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">جاهز للإهداء ✨</span>
+                <h2 class="text-2xl font-extrabold text-inkDark mt-2">المعاينة النهائية الشاملة لصندوقك</h2>
+              </div>
+            </div>
+
+            <!-- Detailed Summary Cards with Quick Edit Links -->
+            <div class="space-y-3">
+              <!-- Box -->
+              <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-inkMuted">الصندوق والشكل</span>
+                  <h4 class="font-extrabold text-sm text-inkDark">${calc.box.name} — ${calc.shape.name}</h4>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-extrabold text-sm text-goldDark">${calc.boxTotal} ج.م</span>
+                  <button onclick="goToBuilderStep(1)" class="text-xs font-bold text-roseDeep underline">تعديل</button>
+                </div>
+              </div>
+
+              <!-- Products -->
+              <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold text-inkMuted">المنتجات المختارة (${calc.resolvedItems.length})</span>
+                  <button onclick="goToBuilderStep(2)" class="text-xs font-bold text-roseDeep underline">تعديل</button>
+                </div>
+                ${calc.resolvedItems.length === 0 ? `
+                  <p class="text-xs text-red-600 font-bold">لم تقم بإضافة أي منتجات بعد!</p>
+                ` : `
+                  <ul class="space-y-1.5 text-xs">
+                    ${calc.resolvedItems.map(i => `
+                      <li class="flex justify-between text-inkDark">
+                        <span>${i.emoji} ${i.name} × <strong>${i.qty}</strong></span>
+                        <span class="font-bold">${i.linePrice} ج.م</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                `}
+              </div>
+
+              <!-- Colors & Card -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] font-bold text-inkMuted">الألوان المختارة</span>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                      ${Object.values(state.builder.colors).map(hex => `
+                        <span class="w-5 h-5 rounded-full border border-black/20 shadow-sm" style="background-color:${hex}"></span>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <button onclick="goToBuilderStep(3)" class="text-xs font-bold text-roseDeep underline">تعديل</button>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                  <div class="min-w-0 pl-2">
+                    <span class="text-[11px] font-bold text-inkMuted">كارت الإهداء</span>
+                    <p class="text-xs font-extrabold text-inkDark truncate mt-1">
+                      ${state.builder.card.recipient ? `إلى: ${state.builder.card.recipient}` : 'رسالة خاصة مرفقة'}
+                    </p>
+                  </div>
+                  <button onclick="goToBuilderStep(4)" class="text-xs font-bold text-roseDeep underline shrink-0">تعديل</button>
+                </div>
+              </div>
+
+              <!-- Finishing -->
+              <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-inkMuted">التغليف واللمسات النهائية</span>
+                  <h4 class="font-extrabold text-xs text-inkDark mt-0.5">${calc.wrapObj.name}</h4>
+                  <p class="text-[11px] text-inkMuted mt-0.5">
+                    ${state.builder.finishing.stickerName ? `استيكر: "${state.builder.finishing.stickerName}" • ` : ''}
+                    إضافات ديكورية: ${state.builder.finishing.addons.length}
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-extrabold text-sm text-goldDark">${calc.extrasTotal} ج.م</span>
+                  <button onclick="goToBuilderStep(5)" class="text-xs font-bold text-roseDeep underline">تعديل</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save & Add to Cart CTA Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+              <button onclick="saveCurrentDesignToAccount()"
+                      class="py-3.5 px-5 rounded-2xl bg-roseSoft hover:bg-roseBlush text-roseDeep font-extrabold text-sm transition-all flex items-center justify-center gap-2 border border-roseBlush">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>حفظ التصميم في حسابي</span>
+              </button>
+              <button onclick="addCurrentDesignToCart()"
+                      class="py-3.5 px-5 rounded-2xl bg-gradient-to-l from-roseDeep via-roseAccent to-goldDark text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>إضافة إلى سلة المشتريات (${calc.grandTotal} ج.م)</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. VIEW 3: CART & CHECKOUT (سلة المشتريات والدفع)
+    // -----------------------------------------------------------------------
+    function renderCartView() {
+      let subtotal = 0;
+      const cartCalcs = state.cart.map(entry => {
+        const c = calculateDesignBreakdown(entry.design);
+        subtotal += c.grandTotal;
+        return { ...entry, calc: c };
+      });
+
+      const shippingFee = subtotal > 0 ? 50 : 0;
+      let discountAmount = 0;
+      if (state.appliedCoupon && state.appliedCoupon.active) {
+        discountAmount = Math.round((subtotal * state.appliedCoupon.discountPercent) / 100);
+      }
+      const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <h1 class="text-3xl font-extrabold text-inkDark">سلة المشتريات وإتمام الطلب</h1>
+              <p class="text-sm text-inkMuted mt-1">راجع تفاصيل صناديق الهدايا التي صممتها وأكمل بيانات التوصيل.</p>
+            </div>
+            <button onclick="navigateTo('builder')" class="px-4 py-2.5 rounded-xl bg-roseSoft text-roseDeep font-bold text-xs hover:bg-roseBlush transition-colors">
+              + تصميم صندوق إضافي
+            </button>
+          </div>
+
+          ${state.cart.length === 0 ? `
+            <div class="bg-white rounded-3xl p-12 text-center border border-beigeWarm shadow-soft max-w-xl mx-auto">
+              <div class="w-20 h-20 rounded-full bg-roseSoft text-roseDeep flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </div>
+              <h2 class="text-2xl font-extrabold text-inkDark mb-2">سلة المشتريات فارغة حالياً</h2>
+              <p class="text-sm text-inkMuted mb-6">ابدأ الآن بتصميم صندوق هديتك الخاص بكل تفاصيله وألوانه الساحرة.</p>
+              <button onclick="navigateTo('builder')" class="px-8 py-3.5 rounded-2xl bg-gradient-to-l from-roseDeep to-roseAccent text-white font-extrabold text-sm shadow-lg">
+                ابدأ تصميم هديتك الآن
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              <!-- Cart Items List -->
+              <div class="lg:col-span-7 space-y-5">
+                ${cartCalcs.map((item, idx) => `
+                  <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beigeWarm shadow-soft">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-beigeWarm">
+                      <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-inner border-2"
+                             style="background-color:${item.design.colors.exterior}; border-color:${item.design.colors.ribbon};">
+                          🎁
+                        </div>
+                        <div>
+                          <span class="text-xs font-bold text-roseDeep">هدية مخصصة #${idx + 1}</span>
+                          <h3 class="font-extrabold text-lg text-inkDark">${item.calc.box.name} (${item.calc.shape.name})</h3>
+                          <p class="text-xs text-inkMuted">
+                            ${item.design.card.recipient ? `مُهداة إلى: <strong>${item.design.card.recipient}</strong>` : 'مع كارت إهداء خاص'}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2 self-end sm:self-center">
+                        <button onclick="editCartItemInBuilder('${item.id}')" class="px-3.5 py-2 rounded-xl bg-beigeLight hover:bg-roseSoft text-inkDark hover:text-roseDeep text-xs font-bold transition-colors">
+                          <i class="fa-solid fa-pen-to-square ml-1"></i> تعديل التصميم
+                        </button>
+                        <button onclick="removeCartItem('${item.id}')" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs" title="حذف من السلة">
+                          <i class="fa-solid fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Cost Breakdown Table -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 py-4 text-xs">
+                      <div class="p-3 rounded-xl bg-beigeLight/60">
+                        <span class="text-inkMuted block">سعر الصندوق والشكل</span>
+                        <strong class="text-sm text-inkDark">${item.calc.boxTotal} ج.م</strong>
+                      </div>
+                      <div class="p-3 rounded-xl bg-beigeLight/60">
+                        <span class="text-inkMuted block">المنتجات (${item.calc.resolvedItems.length})</span>
+                        <strong class="text-sm text-inkDark">${item.calc.productsTotal} ج.م</strong>
+                      </div>
+                      <div class="p-3 rounded-xl bg-beigeLight/60">
+                        <span class="text-inkMuted block">التغليف والإضافات</span>
+                        <strong class="text-sm text-inkDark">${item.calc.extrasTotal} ج.م</strong>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 text-sm">
+                      <span class="text-xs text-inkMuted truncate max-w-xs">
+                        المحتويات: ${item.calc.resolvedItems.map(p => `${p.name.split(' ')[0]} (${p.qty})`).join('، ')}
+                      </span>
+                      <span class="font-extrabold text-lg text-goldDark">${item.calc.grandTotal} ج.م</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Checkout & Payment Form -->
+              <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Coupon & Totals Card -->
+                <div class="bg-white rounded-3xl p-6 border border-roseBlush/80 shadow-soft space-y-4">
+                  <h3 class="font-extrabold text-lg text-inkDark">ملخص الفاتورة</h3>
+
+                  <!-- Promo Code Input -->
+                  <div>
+                    <label class="block text-xs font-bold text-inkMuted mb-1.5">لديك كود خصم؟ (جرب GIFT10 أو LOVE20)</label>
+                    <div class="flex gap-2">
+                      <input id="coupon-input" type="text" placeholder="أدخل كود الخصم..."
+                             value="${state.appliedCoupon ? state.appliedCoupon.code : ''}"
+                             class="flex-1 px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold uppercase focus:outline-none focus:border-goldPrimary" />
+                      <button onclick="applyPromoCoupon()" class="px-4 py-2.5 rounded-xl bg-inkDark text-white text-xs font-bold hover:bg-goldDark transition-colors">
+                        تطبيق
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2 pt-3 border-t border-beigeWarm text-sm">
+                    <div class="flex justify-between text-inkMuted">
+                      <span>إجمالي الهدايا:</span>
+                      <strong class="text-inkDark">${subtotal} ج.م</strong>
+                    </div>
+                    ${discountAmount > 0 ? `
+                      <div class="flex justify-between text-emerald-600 font-bold">
+                        <span>خصم الكوبون (${state.appliedCoupon.code}):</span>
+                        <span>- ${discountAmount} ج.م</span>
+                      </div>
+                    ` : ''}
+                    <div class="flex justify-between text-inkMuted">
+                      <span>مصاريف التوصيل المؤمّن:</span>
+                      <strong class="text-inkDark">${shippingFee} ج.م</strong>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-beigeWarm text-lg font-extrabold text-inkDark">
+                      <span>الإجمالي النهائي:</span>
+                      <span class="text-2xl text-roseDeep">${finalTotal} ج.م</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Delivery & Payment Form -->
+                <form onsubmit="submitOrderCheckout(event, ${finalTotal})" class="bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft space-y-4">
+                  <h3 class="font-extrabold text-lg text-inkDark">بيانات التوصيل والدفع</h3>
+
+                  <div>
+                    <label class="block text-xs font-bold text-inkDark mb-1">الاسم بالكامل *</label>
+                    <input type="text" id="chk-name" required value="${state.user.name || ''}"
+                           class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm focus:outline-none focus:border-roseAccent" />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-inkDark mb-1">رقم الموبايل *</label>
+                      <input type="tel" id="chk-phone" required value="${state.user.phone || ''}"
+                             class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm focus:outline-none focus:border-roseAccent" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-inkDark mb-1">تاريخ التوصيل المفضل *</label>
+                      <input type="date" id="chk-date" required value="2026-12-16"
+                             class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm focus:outline-none focus:border-roseAccent" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-inkDark mb-1">عنوان التوصيل بالتفصيل *</label>
+                    <textarea id="chk-address" rows="2" required placeholder="المحافظة، الحي، اسم الشارع، رقم العمارة والشقة..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm focus:outline-none focus:border-roseAccent">القاهرة، المعادي، شارع 9</textarea>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-inkDark mb-2">طريقة الدفع</label>
+                    <div class="grid grid-cols-1 gap-2">
+                      <label class="flex items-center gap-3 p-3 rounded-xl border border-beigeWarm bg-beigeLight/40 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="الدفع عند الاستلام" checked class="accent-roseDeep" />
+                        <span class="text-xs font-bold text-inkDark">💵 الدفع نقداً عند الاستلام</span>
+                      </label>
+                      <label class="flex items-center gap-3 p-3 rounded-xl border border-beigeWarm bg-beigeLight/40 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="بطاقة بنكية (فيزا / ماستركارد)" class="accent-roseDeep" />
+                        <span class="text-xs font-bold text-inkDark">💳 بطاقة بنكية (Visa / Mastercard)</span>
+                      </label>
+                      <label class="flex items-center gap-3 p-3 rounded-xl border border-beigeWarm bg-beigeLight/40 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="إنستاباي / محفظة إلكترونية" class="accent-roseDeep" />
+                        <span class="text-xs font-bold text-inkDark">📱 إنستاباي (InstaPay) / محفظة إلكترونية</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-l from-roseDeep via-roseAccent to-goldDark text-white font-extrabold text-base shadow-lg hover:shadow-xl transition-all">
+                    تأكيد الطلب الآن (${finalTotal} ج.م) ✨
+                  </button>
+                </form>
+
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. VIEW 4: CUSTOMER ACCOUNT (حساب العميل وتصميماته وطلباته)
+    // -----------------------------------------------------------------------
+    function renderAccountView() {
+      const orderStages = [
+        'قيد المراجعة',
+        'تجهيز الصندوق',
+        'التغليف واللمسات',
+        'خرج للتوصيل',
+        'تم التسليم'
+      ];
+
+      if (!state.user.loggedIn) {
+        return `
+          <div class="max-w-md mx-auto px-4 py-14">
+            <div class="bg-white rounded-3xl p-8 border border-roseBlush shadow-soft text-center space-y-5">
+              <div class="w-16 h-16 rounded-2xl bg-roseSoft text-roseDeep flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-regular fa-user"></i>
+              </div>
+              <h1 class="text-2xl font-extrabold text-inkDark">تسجيل الدخول / إنشاء حساب</h1>
+              <p class="text-xs text-inkMuted">سجّل دخولك لحفظ تصميمات صناديقك والعودة إليها في أي وقت ومتابعة طلباتك.</p>
+
+              <form onsubmit="handleUserLogin(event)" class="space-y-3 text-right">
+                <div>
+                  <label class="block text-xs font-bold mb-1">الاسم</label>
+                  <input type="text" id="login-name" required value="نور الهدى" class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">البريد الإلكتروني</label>
+                  <input type="email" id="login-email" required value="noor@example.com" class="w-full px-4 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-roseDeep text-white font-extrabold text-sm shadow">
+                  دخول إلى حسابي
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <!-- Profile Header -->
+          <div class="bg-white rounded-3xl p-6 border border-roseBlush/70 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-roseAccent to-goldPrimary text-white text-2xl font-extrabold flex items-center justify-center shadow">
+                ${state.user.name.charAt(0)}
+              </div>
+              <div>
+                <h1 class="text-2xl font-extrabold text-inkDark">أهلاً بكِ، ${state.user.name}</h1>
+                <p class="text-xs text-inkMuted">${state.user.email} • ${state.user.phone || '01012345678'}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="setAccountTab('designs')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.accountTab === 'designs' ? 'bg-roseDeep text-white shadow' : 'bg-beigeLight text-inkDark'}">
+                تصميماتي المحفوظة (${state.savedDesigns.length})
+              </button>
+              <button onclick="setAccountTab('orders')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.accountTab === 'orders' ? 'bg-roseDeep text-white shadow' : 'bg-beigeLight text-inkDark'}">
+                طلباتي وتتبع الحالة (${state.orders.length})
+              </button>
+              <button onclick="logoutUser()" class="px-3 py-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+              </button>
+            </div>
+          </div>
+
+          ${state.accountTab === 'designs' ? `
+            <!-- Saved Designs Tab -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${state.savedDesigns.length === 0 ? `
+                <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-beigeWarm">
+                  <p class="text-inkMuted font-bold mb-4">لا توجد تصميمات محفوظة بعد.</p>
+                  <button onclick="navigateTo('builder')" class="px-6 py-3 rounded-xl bg-roseDeep text-white text-xs font-bold">ابدأ بتصميم صندوقك الأول</button>
+                </div>
+              ` : state.savedDesigns.map(sd => {
+                const c = calculateDesignBreakdown(sd.config);
+                return `
+                  <div class="bg-white rounded-3xl p-5 border border-beigeWarm shadow-soft flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-inkMuted">${sd.createdAt}</span>
+                        <button onclick="deleteSavedDesign('${sd.id}')" class="text-red-500 text-xs hover:underline">حذف</button>
+                      </div>
+                      <div class="p-4 rounded-2xl mb-4 flex items-center gap-3 border"
+                           style="background-color:${sd.config.colors.lining}; border-color:${sd.config.colors.exterior};">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow"
+                             style="background-color:${sd.config.colors.exterior};">🎁</div>
+                        <div>
+                          <h3 class="font-extrabold text-inkDark text-base">${sd.title}</h3>
+                          <p class="text-xs text-inkMuted">${c.box.name} • ${c.resolvedItems.length} منتجات</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-beigeWarm">
+                      <span class="font-extrabold text-goldDark">${c.grandTotal} ج.م</span>
+                      <button onclick="loadSavedDesignIntoBuilder('${sd.id}')" class="px-4 py-2 rounded-xl bg-roseSoft hover:bg-roseDeep text-roseDeep hover:text-white text-xs font-extrabold transition-colors">
+                        فتح وتعديل في المصمم
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <!-- Orders & Live Tracking Tab -->
+            <div class="space-y-6">
+              ${state.orders.map(order => `
+                <div class="bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-beigeWarm">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-roseSoft text-roseDeep text-xs font-extrabold">طلب #${order.id}</span>
+                        <span class="text-xs text-inkMuted">${order.date}</span>
+                      </div>
+                      <h3 class="font-extrabold text-base text-inkDark mt-2">${order.summary}</h3>
+                      <p class="text-xs text-inkMuted mt-0.5">العنوان: ${order.address} • الدفع: ${order.paymentMethod}</p>
+                    </div>
+                    <div class="text-right sm:text-left">
+                      <span class="text-xs text-inkMuted block">الإجمالي</span>
+                      <strong class="text-xl font-extrabold text-goldDark">${order.total} ج.م</strong>
+                    </div>
+                  </div>
+
+                  <!-- Order Tracking Progress Stepper -->
+                  <div class="pt-5">
+                    <p class="text-xs font-extrabold text-inkDark mb-3">حالة تتبع الطلب:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      ${orderStages.map((stageName, sIdx) => {
+                        const completed = sIdx <= order.statusStep;
+                        const current = sIdx === order.statusStep;
+                        return `
+                          <div class="p-3 rounded-2xl border text-center transition-all
+                                      ${current ? 'bg-roseSoft border-roseDeep text-roseDeep shadow-sm' : completed ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800' : 'bg-beigeLight/50 border-beigeWarm text-inkMuted'}">
+                            <div class="w-6 h-6 rounded-full mx-auto mb-1 flex items-center justify-center text-xs font-extrabold
+                                        ${current ? 'bg-roseDeep text-white' : completed ? 'bg-emerald-600 text-white' : 'bg-white text-inkMuted'}">
+                              ${completed ? '<i class="fa-solid fa-check"></i>' : sIdx + 1}
+                            </div>
+                            <span class="text-xs font-bold block">${stageName}</span>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. VIEW 5: ADMIN DASHBOARD (لوحة تحكم الإدارة الكاملة)
+    // -----------------------------------------------------------------------
+    function renderAdminView() {
+      const totalRevenue = state.orders.reduce((sum, o) => sum + o.total, 0);
+      const editingProd = state.editingProductId ? state.products.find(p => p.id === state.editingProductId) : null;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          
+          <!-- Admin Banner & KPIs -->
+          <div class="bg-inkDark text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-xl relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-goldPrimary/20 text-goldPrimary text-xs font-extrabold">لوحة تحكم صاحب المتجر</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">إدارة متجر «اصنع هديتك»</h1>
+                <p class="text-xs sm:text-sm text-white/75 mt-1">تحكم كامل في المنتجات، المخزون، أسعار الصناديق والتغليف، الطلبات، وأكواد الخصم.</p>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-center">
+                  <span class="block text-xl font-extrabold text-goldPrimary">${state.products.length}</span>
+                  <span class="text-[11px] text-white/80">المنتجات المتاحة</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-center">
+                  <span class="block text-xl font-extrabold text-roseAccent">${state.orders.length}</span>
+                  <span class="text-[11px] text-white/80">إجمالي الطلبات</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-center">
+                  <span class="block text-xl font-extrabold text-emerald-400">${totalRevenue} ج.م</span>
+                  <span class="text-[11px] text-white/80">إجمالي المبيعات</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-center">
+                  <span class="block text-xl font-extrabold text-amber-300">${state.coupons.filter(c => c.active).length}</span>
+                  <span class="text-[11px] text-white/80">كوبونات نشطة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="setAdminTab('products')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.adminTab === 'products' ? 'bg-roseDeep text-white shadow' : 'bg-white text-inkDark border border-beigeWarm'}">
+              <i class="fa-solid fa-gifts ml-1"></i> إدارة المنتجات والمخزون
+            </button>
+            <button onclick="setAdminTab('boxes')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.adminTab === 'boxes' ? 'bg-roseDeep text-white shadow' : 'bg-white text-inkDark border border-beigeWarm'}">
+              <i class="fa-solid fa-box-open ml-1"></i> الصناديق وأسعار التغليف
+            </button>
+            <button onclick="setAdminTab('orders')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.adminTab === 'orders' ? 'bg-roseDeep text-white shadow' : 'bg-white text-inkDark border border-beigeWarm'}">
+              <i class="fa-solid fa-truck-fast ml-1"></i> متابعة الطلبات وتحديث الحالات
+            </button>
+            <button onclick="setAdminTab('coupons')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.adminTab === 'coupons' ? 'bg-roseDeep text-white shadow' : 'bg-white text-inkDark border border-beigeWarm'}">
+              <i class="fa-solid fa-ticket ml-1"></i> الخصومات والعروض
+            </button>
+          </div>
+
+          <!-- TAB 1: PRODUCTS & INVENTORY MANAGEMENT -->
+          ${state.adminTab === 'products' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Add / Edit Product Form -->
+              <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft">
+                <h2 class="text-lg font-extrabold text-inkDark mb-4">
+                  ${editingProd ? 'تعديل بيانات المنتج' : 'إضافة منتج جديد للمتجر'}
+                </h2>
+                <form onsubmit="saveAdminProduct(event)" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">اسم المنتج *</label>
+                    <input type="text" id="adm-prod-name" required value="${editingProd ? editingProd.name : ''}" placeholder="مثال: شمعة لافندر فاخرة"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold" />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold mb-1">التصنيف</label>
+                      <select id="adm-prod-cat" class="w-full px-3 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold">
+                        ${PRODUCT_CATEGORIES.filter(c => c.id !== 'all').map(c => `
+                          <option value="${c.id}" ${editingProd && editingProd.category === c.id ? 'selected' : ''}>${c.name}</option>
+                        `).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold mb-1">السعر (ج.م) *</label>
+                      <input type="number" id="adm-prod-price" required min="1" value="${editingProd ? editingProd.price : 150}"
+                             class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold mb-1">الحجم داخل الصندوق (وحدات)</label>
+                      <input type="number" id="adm-prod-units" required min="1" max="6" value="${editingProd ? editingProd.sizeUnits : 1}"
+                             class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold mb-1">الكمية بالمخزون</label>
+                      <input type="number" id="adm-prod-stock" required min="0" value="${editingProd ? editingProd.stock : 25}"
+                             class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-bold" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold mb-1">رابط صورة المنتج أو ارفع صورة</label>
+                    <input type="text" id="adm-prod-image" value="${editingProd ? editingProd.image : 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=500&q=80'}"
+                           class="w-full px-3.5 py-2 rounded-xl bg-beigeLight border border-beigeWarm text-xs mb-2" />
+                    <input type="file" accept="image/*" onchange="handleAdminProductFile(event)" class="text-xs text-inkMuted" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold mb-1">وصف مختصر</label>
+                    <input type="text" id="adm-prod-desc" value="${editingProd ? editingProd.desc : ''}" placeholder="تفاصيل الخامة والجودة..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs" />
+                  </div>
+
+                  <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-roseDeep text-white font-extrabold text-xs shadow">
+                      ${editingProd ? 'حفظ التعديلات' : '+ إضافة المنتج'}
+                    </button>
+                    ${editingProd ? `
+                      <button type="button" onclick="cancelEditAdminProduct()" class="px-4 py-3 rounded-xl bg-beigeLight text-inkDark font-bold text-xs">
+                        إلغاء
+                      </button>
+                    ` : ''}
+                  </div>
+                </form>
+              </div>
+
+              <!-- Products Inventory Table -->
+              <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft overflow-x-auto">
+                <h2 class="text-lg font-extrabold text-inkDark mb-4">قائمة المنتجات والمخزون (${state.products.length})</h2>
+                <table class="w-full text-right text-xs">
+                  <thead>
+                    <tr class="border-b border-beigeWarm text-inkMuted">
+                      <th class="pb-3 font-extrabold">المنتج</th>
+                      <th class="pb-3 font-extrabold">السعر</th>
+                      <th class="pb-3 font-extrabold">الحجم</th>
+                      <th class="pb-3 font-extrabold">المخزون</th>
+                      <th class="pb-3 font-extrabold">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-beigeWarm">
+                    ${state.products.map(p => `
+                      <tr class="hover:bg-beigeLight/40">
+                        <td class="py-3 flex items-center gap-2.5">
+                          <img src="${p.image}" onerror="this.src='https://placehold.co/80x80/FDF2F5/2D2426?text=Gift'" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+                          <div>
+                            <span class="font-extrabold text-inkDark block">${p.name}</span>
+                            <span class="text-[11px] text-inkMuted">${PRODUCT_CATEGORIES.find(c => c.id === p.category)?.name || p.category}</span>
+                          </div>
+                        </td>
+                        <td class="py-3 font-extrabold text-goldDark">${p.price} ج.م</td>
+                        <td class="py-3">${p.sizeUnits} وحدة</td>
+                        <td class="py-3">
+                          <span class="px-2.5 py-1 rounded-full font-bold ${p.stock > 10 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                            ${p.stock} قطعة
+                          </span>
+                        </td>
+                        <td class="py-3">
+                          <div class="flex items-center gap-2">
+                            <button onclick="startEditAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-beigeLight hover:bg-roseSoft text-inkDark font-bold">تعديل</button>
+                            <button onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold">حذف</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 2: BOXES & WRAPPING PRICING -->
+          ${state.adminTab === 'boxes' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft space-y-4">
+                <h2 class="text-lg font-extrabold text-inkDark">إدارة أسعار وسعات الصناديق</h2>
+                ${state.boxes.map((box, idx) => `
+                  <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between gap-4">
+                    <div>
+                      <h4 class="font-extrabold text-sm text-inkDark">${box.name}</h4>
+                      <span class="text-xs text-inkMuted">${box.dimensions}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div>
+                        <label class="block text-[10px] text-inkMuted">السعر (ج.م)</label>
+                        <input type="number" value="${box.price}" onchange="updateAdminBox(${idx}, 'price', this.value)"
+                               class="w-20 px-2.5 py-1.5 rounded-xl bg-white border border-beigeWarm text-xs font-extrabold" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] text-inkMuted">السعة (وحدات)</label>
+                        <input type="number" value="${box.capacity}" onchange="updateAdminBox(${idx}, 'capacity', this.value)"
+                               class="w-16 px-2.5 py-1.5 rounded-xl bg-white border border-beigeWarm text-xs font-extrabold" />
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft space-y-4">
+                <h2 class="text-lg font-extrabold text-inkDark">أسعار التغليف والإضافات الديكورية</h2>
+                ${state.extrasConfig.decorAddons.map((addon, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-inkDark">${addon.icon} ${addon.name}</span>
+                    <div class="flex items-center gap-1.5">
+                      <input type="number" value="${addon.price}" onchange="updateAdminAddonPrice(${idx}, this.value)"
+                             class="w-20 px-2.5 py-1.5 rounded-xl bg-white border border-beigeWarm text-xs font-extrabold" />
+                      <span class="text-xs text-inkMuted">ج.م</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 3: ORDERS MANAGEMENT -->
+          ${state.adminTab === 'orders' ? `
+            <div class="bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft space-y-4">
+              <h2 class="text-lg font-extrabold text-inkDark">متابعة طلبات العملاء وتحديث حالة التجهيز</h2>
+              <div class="space-y-4">
+                ${state.orders.map(order => `
+                  <div class="p-4 rounded-2xl bg-beigeLight/50 border border-beigeWarm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-roseDeep text-sm">#${order.id}</span>
+                        <span class="text-xs font-bold text-inkDark">• ${order.customerName} (${order.phone})</span>
+                      </div>
+                      <p class="text-xs text-inkMuted mt-1">${order.summary} — العنوان: ${order.address}</p>
+                      <span class="inline-block mt-1 text-xs font-extrabold text-goldDark">الإجمالي: ${order.total} ج.م (${order.paymentMethod})</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <label class="text-xs font-bold text-inkMuted">تحديث الحالة:</label>
+                      <select onchange="updateAdminOrderStatus('${order.id}', this.value)"
+                              class="px-3.5 py-2 rounded-xl bg-white border border-roseBlush text-xs font-extrabold text-inkDark">
+                        <option value="0" ${order.statusStep === 0 ? 'selected' : ''}>1. قيد المراجعة</option>
+                        <option value="1" ${order.statusStep === 1 ? 'selected' : ''}>2. جاري تجهيز الصندوق</option>
+                        <option value="2" ${order.statusStep === 2 ? 'selected' : ''}>3. التغليف واللمسات النهائية</option>
+                        <option value="3" ${order.statusStep === 3 ? 'selected' : ''}>4. خرج للتوصيل</option>
+                        <option value="4" ${order.statusStep === 4 ? 'selected' : ''}>5. تم التسليم بنجاح</option>
+                      </select>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 4: COUPONS & DISCOUNTS -->
+          ${state.adminTab === 'coupons' ? `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div class="md:col-span-5 bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft">
+                <h2 class="text-lg font-extrabold text-inkDark mb-4">إنشاء كود خصم جديد</h2>
+                <form onsubmit="addAdminCoupon(event)" class="space-y-3">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">رمز الكوبون (إنجليزي)</label>
+                    <input type="text" id="adm-coup-code" required placeholder="مثال: EID25" class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-extrabold uppercase" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">نسبة الخصم (%)</label>
+                    <input type="number" id="adm-coup-pct" required min="5" max="90" value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs font-extrabold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">وصف العرض</label>
+                    <input type="text" id="adm-coup-desc" required placeholder="خصم خاص لعملاء المتجر" class="w-full px-3.5 py-2.5 rounded-xl bg-beigeLight border border-beigeWarm text-xs" />
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-goldDark text-white font-extrabold text-xs shadow">
+                    + تفعيل الكوبون
+                  </button>
+                </form>
+              </div>
+
+              <div class="md:col-span-7 bg-white rounded-3xl p-6 border border-beigeWarm shadow-soft space-y-3">
+                <h2 class="text-lg font-extrabold text-inkDark mb-2">أكواد الخصم المتاحة</h2>
+                ${state.coupons.map((c, idx) => `
+                  <div class="p-4 rounded-2xl bg-beigeLight/60 border border-beigeWarm flex items-center justify-between">
+                    <div>
+                      <span class="px-3 py-1 rounded-lg bg-inkDark text-goldPrimary font-extrabold text-xs tracking-wider">${c.code}</span>
+                      <span class="mr-2 font-extrabold text-sm text-roseDeep">خصم ${c.discountPercent}%</span>
+                      <p class="text-xs text-inkMuted mt-1">${c.desc}</p>
+                    </div>
+                    <button onclick="toggleAdminCoupon(${idx})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${c.active ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-600'}">
+                      ${c.active ? 'نشط (إيقاف)' : 'معطّل (تفعيل)'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. INTERACTIVE EVENT HANDLERS & MUTATIONS
+    // -----------------------------------------------------------------------
+    function startWithOccasion(occId) {
+      const occ = OCCASIONS_LIST.find(o => o.id === occId);
+      if (occ) {
+        state.builder.boxId = occ.suggestedBox;
+        state.builder.colors.exterior = occ.suggestedColor;
+        state.builder.step = 1;
+        saveState();
+        navigateTo('builder');
+        showToast(`تم تجهيز المصمم باقتراحات مناسبة «${occ.name}» ✨`);
+      }
+    }
+
+    function loadInspirationPreset(inspId) {
+      const insp = READY_INSPIRATIONS.find(i => i.id === inspId);
+      if (insp) {
+        state.builder = JSON.parse(JSON.stringify({ step: 2, ...insp.preset }));
+        saveState();
+        navigateTo('builder');
+        showToast(`تم تحميل «${insp.title}» في المصمم! يمكنك تعديل أي تفصيلة الآن.`);
+      }
+    }
+
+    function quickAddProductAndBuild(prodId) {
+      const existing = state.builder.items.find(i => i.productId === prodId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.builder.items.push({ productId: prodId, qty: 1 });
+      }
+      state.builder.step = 2;
+      saveState();
+      navigateTo('builder');
+      showToast('تمت إضافة المنتج لصندوقك! أكمل التنسيق الآن.');
+    }
+
+    // Builder Actions
+    function goToBuilderStep(stepNum) {
+      if (stepNum < 1 || stepNum > 6) return;
+      state.builder.step = stepNum;
+      saveState();
+      renderApp();
+    }
+
+    function resetBuilder() {
+      state.builder = getDefaultBuilderState();
+      saveState();
+      renderApp();
+      showToast('تمت إعادة ضبط التصميم إلى الوضع الافتراضي.');
+    }
+
+    function selectBoxSize(boxId) {
+      state.builder.boxId = boxId;
+      saveState();
+      renderApp();
+    }
+
+    function selectBoxShape(shapeId) {
+      state.builder.shapeId = shapeId;
+      saveState();
+      renderApp();
+    }
+
+    function setProductCategory(catId) {
+      state.selectedCategory = catId;
+      renderApp();
+    }
+
+    function changeBuilderProductQty(prodId, delta) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      const calc = calculateDesignBreakdown(state.builder);
+      if (delta > 0 && calc.remainingCapacity < prod.sizeUnits) {
+        showToast('لا توجد مساحة كافية داخل الصندوق! اختر صندوقاً أكبر أو احذف منتجاً.', 'warning');
+        return;
+      }
+
+      const idx = state.builder.items.findIndex(i => i.productId === prodId);
+      if (idx > -1) {
+        state.builder.items[idx].qty += delta;
+        if (state.builder.items[idx].qty <= 0) {
+          state.builder.items.splice(idx, 1);
+        }
+      } else if (delta > 0) {
+        state.builder.items.push({ productId: prodId, qty: 1 });
+      }
+
+      saveState();
+      renderApp();
+    }
+
+    function removeBuilderProduct(prodId) {
+      state.builder.items = state.builder.items.filter(i => i.productId !== prodId);
+      saveState();
+      renderApp();
+    }
+
+    function setBuilderColor(key, hex) {
+      state.builder.colors[key] = hex;
+      saveState();
+      renderApp();
+    }
+
+    function updateBuilderCard(field, value) {
+      state.builder.card[field] = value;
+      saveState();
+      // Update live preview without losing input focus
+      if (field === 'template' || field === 'font' || field === 'color') {
+        renderApp();
+      } else {
+        // Re-render only the preview column to keep typing smooth
+        const previewCol = document.querySelector('.lg\\:col-span-5');
+        if (previewCol) previewCol.innerHTML = renderLiveBoxPreviewHTML(state.builder);
+      }
+    }
+
+    function updateBuilderFinishing(field, value) {
+      state.builder.finishing[field] = value;
+      saveState();
+      if (field === 'stickerName') {
+        const previewCol = document.querySelector('.lg\\:col-span-5');
+        if (previewCol) previewCol.innerHTML = renderLiveBoxPreviewHTML(state.builder);
+      } else {
+        renderApp();
+      }
+    }
+
+    function toggleBuilderAddon(addonId) {
+      const list = state.builder.finishing.addons;
+      const idx = list.indexOf(addonId);
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(addonId);
+      saveState();
+      renderApp();
+    }
+
+    function handleBuilderPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.builder.finishing.customPhoto = e.target.result;
+        saveState();
+        renderApp();
+        showToast('تم إرفاق صورتك التذكارية داخل الصندوق ✨');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCurrentDesignToAccount() {
+      const title = state.builder.card.recipient
+        ? `هدية إلى ${state.builder.card.recipient}`
+        : `تصميم خاص #${state.savedDesigns.length + 1}`;
+      state.savedDesigns.unshift({
+        id: 'design-' + Date.now(),
+        title,
+        createdAt: new Date().toISOString().slice(0, 10),
+        config: JSON.parse(JSON.stringify(state.builder))
+      });
+      saveState();
+      showToast('تم حفظ تصميمك في حسابك بنجاح! يمكنك العودة إليه في أي وقت.');
+    }
+
+    function addCurrentDesignToCart() {
+      const calc = calculateDesignBreakdown(state.builder);
+      if (calc.resolvedItems.length === 0) {
+        showToast('يرجى إضافة منتج واحد على الأقل داخل الصندوق قبل الإضافة للسلة.', 'warning');
+        goToBuilderStep(2);
+        return;
+      }
+
+      state.cart.push({
+        id: 'cart-' + Date.now(),
+        design: JSON.parse(JSON.stringify(state.builder))
+      });
+      saveState();
+      showToast('تمت إضافة صندوق هديتك المصمم إلى سلة المشتريات! 🎁');
+      navigateTo('cart');
+    }
+
+    // Cart Actions
+    function removeCartItem(cartId) {
+      state.cart = state.cart.filter(c => c.id !== cartId);
+      saveState();
+      renderApp();
+      showToast('تم حذف الهدية من السلة.');
+    }
+
+    function editCartItemInBuilder(cartId) {
+      const item = state.cart.find(c => c.id === cartId);
+      if (item) {
+        state.builder = JSON.parse(JSON.stringify(item.design));
+        state.builder.step = 1;
+        state.cart = state.cart.filter(c => c.id !== cartId);
+        saveState();
+        navigateTo('builder');
+        showToast('تم فتح الهدية في المصمم لتعديلها.');
+      }
+    }
+
+    function applyPromoCoupon() {
+      const codeInput = document.getElementById('coupon-input');
+      if (!codeInput) return;
+      const code = codeInput.value.trim().toUpperCase();
+      const found = state.coupons.find(c => c.code.toUpperCase() === code && c.active);
+      if (found) {
+        state.appliedCoupon = found;
+        saveState();
+        renderApp();
+        showToast(`تم تطبيق كود الخصم (${found.code}) بنسبة ${found.discountPercent}% 🎉`);
+      } else {
+        showToast('كود الخصم غير صحيح أو منتهي الصلاحية.', 'error');
+      }
+    }
+
+    function submitOrderCheckout(event, finalTotal) {
+      event.preventDefault();
+      const name = document.getElementById('chk-name').value;
+      const phone = document.getElementById('chk-phone').value;
+      const address = document.getElementById('chk-address').value;
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'الدفع عند الاستلام';
+
+      const newOrder = {
+        id: 'CYG-' + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toISOString().slice(0, 10),
+        customerName: name,
+        phone,
+        address,
+        paymentMethod,
+        statusStep: 0,
+        total: finalTotal,
+        summary: `${state.cart.length} صندوق هدايا مخصص`
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      state.appliedCoupon = null;
+      state.accountTab = 'orders';
+      saveState();
+      showToast(`تم تأكيد طلبك بنجاح! رقم التتبع: #${newOrder.id} 🎊`);
+      navigateTo('account');
+    }
+
+    // Account Actions
+    function setAccountTab(tab) {
+      state.accountTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      state.user = {
+        loggedIn: true,
+        name: document.getElementById('login-name').value,
+        email: document.getElementById('login-email').value,
+        phone: '01012345678'
+      };
+      saveState();
+      renderApp();
+      showToast(`مرحباً بكِ ${state.user.name} في حسابك!`);
+    }
+
+    function logoutUser() {
+      state.user.loggedIn = false;
+      saveState();
+      renderApp();
+    }
+
+    function loadSavedDesignIntoBuilder(designId) {
+      const found = state.savedDesigns.find(d => d.id === designId);
+      if (found) {
+        state.builder = JSON.parse(JSON.stringify(found.config));
+        state.builder.step = 1;
+        saveState();
+        navigateTo('builder');
+        showToast('تم تحميل تصميمك المحفوظ للتعديل.');
+      }
+    }
+
+    function deleteSavedDesign(designId) {
+      state.savedDesigns = state.savedDesigns.filter(d => d.id !== designId);
+      saveState();
+      renderApp();
+    }
+
+    // Admin Dashboard Actions
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function handleAdminProductFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgInput = document.getElementById('adm-prod-image');
+        if (imgInput) imgInput.value = e.target.result;
+        showToast('تم رفع صورة المنتج بنجاح.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('adm-prod-name').value;
+      const category = document.getElementById('adm-prod-cat').value;
+      const price = Number(document.getElementById('adm-prod-price').value);
+      const sizeUnits = Number(document.getElementById('adm-prod-units').value);
+      const stock = Number(document.getElementById('adm-prod-stock').value);
+      const image = document.getElementById('adm-prod-image').value;
+      const desc = document.getElementById('adm-prod-desc').value || 'منتج مختار بعناية لصناديق الهدايا.';
+
+      if (state.editingProductId) {
+        const idx = state.products.findIndex(p => p.id === state.editingProductId);
+        if (idx > -1) {
+          state.products[idx] = { ...state.products[idx], name, category, price, sizeUnits, stock, image, desc };
+        }
+        state.editingProductId = null;
+        showToast('تم تحديث بيانات المنتج بنجاح.');
+      } else {
+        state.products.unshift({
+          id: 'prod-' + Date.now(),
+          name,
+          category,
+          price,
+          sizeUnits,
+          stock,
+          emoji: '🎁',
+          image,
+          desc
+        });
+        showToast('تمت إضافة المنتج الجديد للمتجر!');
+      }
+
+      saveState();
+      renderApp();
+    }
+
+    function startEditAdminProduct(prodId) {
+      state.editingProductId = prodId;
+      renderApp();
+    }
+
+    function cancelEditAdminProduct() {
+      state.editingProductId = null;
+      renderApp();
+    }
+
+    function deleteAdminProduct(prodId) {
+      state.products = state.products.filter(p => p.id !== prodId);
+      saveState();
+      renderApp();
+      showToast('تم حذف المنتج من القائمة.');
+    }
+
+    function updateAdminBox(idx, field, val) {
+      state.boxes[idx][field] = Number(val);
+      saveState();
+      showToast('تم تحديث إعدادات الصندوق.');
+    }
+
+    function updateAdminAddonPrice(idx, val) {
+      state.extrasConfig.decorAddons[idx].price = Number(val);
+      saveState();
+      showToast('تم تحديث سعر الإضافة الديكورية.');
+    }
+
+    function updateAdminOrderStatus(orderId, newStep) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.statusStep = Number(newStep);
+        saveState();
+        showToast(`تم تحديث حالة الطلب #${orderId} وستظهر للعميل فوراً.`);
+      }
+    }
+
+    function addAdminCoupon(event) {
+      event.preventDefault();
+      const code = document.getElementById('adm-coup-code').value.trim().toUpperCase();
+      const discountPercent = Number(document.getElementById('adm-coup-pct').value);
+      const desc = document.getElementById('adm-coup-desc').value;
+
+      state.coupons.unshift({ code, discountPercent, active: true, desc });
+      saveState();
+      renderApp();
+      showToast(`تم إنشاء كود الخصم ${code} بنجاح!`);
+    }
+
+    function toggleAdminCoupon(idx) {
+      state.coupons[idx].active = !state.coupons[idx].active;
+      saveState();
+      renderApp();
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. MAIN RENDER LOOP
+    // -----------------------------------------------------------------------
+    function renderApp() {
+      const main = document.getElementById('app-main');
+      updateHeaderCartCount();
+
+      switch (state.currentView) {
+        case 'builder':
+          main.innerHTML = renderBuilderView();
+          break;
+        case 'cart':
+          main.innerHTML = renderCartView();
+          break;
+        case 'account':
+          main.innerHTML = renderAccountView();
+          break;
+        case 'admin':
+          main.innerHTML = renderAdminView();
+          break;
+        case 'home':
+        default:
+          main.innerHTML = renderHomeView();
+          break;
+      }
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
